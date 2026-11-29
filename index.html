@@ -20,7 +20,11 @@ body:has(.tv-lobby)>#error:empty{display:none}
 .tv-guests[data-density='paired']{--columns:2;--name-size:clamp(21px,4.15vmin,46px);--row-height:clamp(42px,8vh,84px)}
 .tv-guests[data-density='compact']{--columns:2;--name-size:clamp(19px,3.7vmin,41px);--row-height:clamp(37px,7vh,72px)}
 .tv-guests li{display:grid;align-content:center;min-height:var(--row-height);background:#fffdfa;border:1px solid #f7ebde;border-radius:clamp(12px,2.6vh,30px);padding:clamp(5px,1vh,11px) clamp(10px,2.15vw,35px);font-size:var(--name-size);font-weight:820;line-height:1.06;letter-spacing:-.033em;overflow-wrap:anywhere;box-shadow:0 4px 16px #a8615820}
-.tv-guests .tv-long-name{font-size:calc(var(--name-size)*.76);letter-spacing:-.025em}
+.tv-guests li{row-gap:clamp(2px,.45vh,6px)}
+.tv-guest-name{display:block}
+.tv-guests .tv-long-name .tv-guest-name{font-size:calc(var(--name-size)*.76);letter-spacing:-.025em}
+.tv-guest-role{display:block;font-size:clamp(15px,2.8vmin,29px);font-weight:630;line-height:1.15;letter-spacing:0;color:#535477}
+.tv-guests[data-density='compact'] .tv-guest-role{font-size:clamp(14px,2.35vmin,24px)}
 .tv-waiting{justify-self:center;text-align:center;margin:0;padding:20px;font-size:clamp(18px,3vmin,34px);font-weight:630;color:#3c3c65}
 .tv-code{justify-self:center;text-align:center;width:min(100%,clamp(176px,44vh,410px));padding:clamp(8px,1.6vh,19px);background:#fffdfa;border:1px solid #fff;border-radius:clamp(14px,3vh,30px);box-shadow:0 7px 24px #965a5d24;color:#22214d;text-decoration:none}
 .tv-code svg{display:block;width:100%;height:auto;aspect-ratio:1;margin:auto;background:#fff;image-rendering:pixelated}
@@ -73,12 +77,17 @@ function stats(s){const compare=s.teamCorrect[0]*s.teams[1]-s.teamCorrect[1]*s.t
 function tvLobby(s){
  const target=url('g',s.invite);
  if(qrCache?.url!==target)qrCache={url:target,svg:qr(target)};
- const guests=s.names||[];
+ const guests=s.tvGuests||(s.names||[]).map(name=>({name,relationship:''}));
  const density=guests.length<=4?'open':guests.length<=8?'paired':'compact';
  const count=s.joined;
  const plural=count%100>=11&&count%100<=14?'гостей':count%10===1?'гость':count%10>=2&&count%10<=4?'гостя':'гостей';
  const label=count?(plural==='гость'?'Подключился ':'Подключились ')+count+' '+plural:'Ждём гостей';
- const roster=guests.length?'<ul class="tv-guests" data-density="'+density+'" aria-label="Подключившиеся гости">'+guests.map(name=>'<li'+(name.length>14?' class="tv-long-name"':'')+'>'+esc(name)+'</li>').join('')+'</ul>':'<p class="tv-waiting">Имена появятся здесь</p>';
+ const cards=guests.map(({name,relationship})=>{
+  const size=name.length>14?' class="tv-long-name"':'';
+  const subtitle=relationship?'<span class="tv-guest-role">'+esc(relationship)+'</span>':'';
+  return '<li'+size+'><span class="tv-guest-name">'+esc(name)+'</span>'+subtitle+'</li>';
+ });
+ const roster=cards.length?'<ul class="tv-guests" data-density="'+density+'" aria-label="Подключившиеся гости">'+cards.join('')+'</ul>':'<p class="tv-waiting">Имена появятся здесь</p>';
  return '<section class="tv-lobby"><div class="tv-balloons" aria-hidden="true">'+'<i class="tv-balloon"></i>'.repeat(6)+'</div><div class="tv-lobby-heading"><h1>Кого мы ждём?</h1><p>'+label+'</p></div><div class="tv-lobby-content">'+roster+'<a class="tv-code" target="_blank" rel="noopener" aria-label="Подключиться к игре" href="'+esc(target)+'">'+qrCache.svg+'<span>Сканируйте QR</span></a></div></section>';
 }
 function stage(){
