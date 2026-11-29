@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Кого мы ждём?</title>
+<style>
+:root{font:18px system-ui;color:#292821;background:#f8f3e9}*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,5vw,60px);min-height:100vh;max-width:1160px;background:radial-gradient(ellipse at 5% 100%,#e1ead3,transparent 48%),radial-gradient(ellipse at 100% 0%,#f5ded9,transparent 43%)}header{border-bottom:1px solid #dcd1c0;padding-bottom:14px;display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:650}main{padding-top:clamp(28px,6vh,70px)}h1,h2{font:normal clamp(2.1rem,6vw,5rem)/1.05 Georgia,serif;margin:0 0 18px}h2{font-size:1.5rem}p{line-height:1.5}a{color:inherit}button,.button{display:inline-grid;place-items:center;min-height:48px;border:1px solid #dcd1c0;border-radius:13px;padding:12px 18px;text-decoration:none;font:inherit;font-weight:700;background:#fffdf7;color:#292821;cursor:pointer}button.primary,.primary{background:#292821;color:white}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #477268;outline-offset:3px}form,.column{display:grid;gap:12px;max-width:530px}label{display:grid;gap:5px}input{padding:11px;font:inherit;border:1px solid #a79e8a;border-radius:10px;width:100%}.actions,.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.names span{padding:5px 12px;border-radius:99px;background:#fffdf7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{padding:20px;border:1px solid #dcd1c0;border-radius:20px;background:#fffdf7}.blue{background:#d5e8ef}.pink{background:#f3ced5}.balloons span{display:inline-block;border-radius:50%;width:20px;height:25px;margin:4px;background:#6d9eb6}.pink .balloons span{background:#c6798e}.count{font:normal 3rem Georgia}.qr{text-align:center}.qr svg{width:min(100%,285px);display:block;margin:0 auto 12px}.bar{padding:12px 16px;border:1px solid #dcd1c0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;background:linear-gradient(to right,var(--fill) var(--width),#fffdf7 var(--width))}#error{color:#912f27}.eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.12em}.timer{font-variant-numeric:tabular-nums}@media(max-width:580px){.lobby{grid-template-columns:1fr}}
+</style>
+<header><span>✿ Семейный праздник</span><span id="status" role="status"></span></header><main id="game"></main><p id="error" role="alert"></p>
+<script>
+const base='https://qehzhjnupeekwahtlduc.supabase.co', key='sb_publishable_ZTrSMK8RCSHb9Ixfl59Cpg_DRGARnab';
+const args=new URLSearchParams(location.hash.slice(1));
+const mode=args.has('a')?'admin':args.has('t')?'tv':args.has('g')?'guest':'home';
+const code=args.get('t')??args.get('g')??'', storage='family-quiz:'+mode+':'+code;
+const game=document.querySelector('#game'), error=document.querySelector('#error'), status=document.querySelector('#status');
+const teams=['Мальчик','Девочка'], colors=['blue','pink'], role={admin:'Администратор',tv:'Экран ТВ',guest:'Гость'}[mode]||'';
+let session=JSON.parse(localStorage.getItem(storage)||'null'), state, view='', busy=false, polling=false, epoch=0, offset=0, qrCache;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=(type,value='')=>{const u=new URL(location.href);u.hash=new URLSearchParams({[type]:value});return u.href};
+const link=(text,href)=>'<a class="button" target="_blank" rel="noopener" href="'+esc(href)+'">'+text+'</a>';
+const btn=(text,action,cls='')=>'<button class="'+cls+'" data-action="'+action+'">'+text+'</button>';
+const heading=(text,sub='')=>'<h1>'+text+'</h1>'+(sub?'<p>'+sub+'</p>':'');
+function save(s){session=s;if(s)localStorage.setItem(storage,JSON.stringify(s));else localStorage.removeItem(storage);return s}
+async function request(path,data,token){
+ const r=await fetch(base+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data),signal:AbortSignal.timeout(8000)});
+ const j=await r.json();if(!r.ok)throw Error(j.message||j.msg||j.error_description||'Ошибка подключения');return j;
+}
+let pendingAuth;
+async function access(){
+ if(session?.expires_at>Date.now()/1000+30)return session.access_token;
+ pendingAuth??=(async()=>{if(session?.refresh_token)return save(await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}));if(mode==='admin')throw Error('Войдите как администратор');return save(await request('/auth/v1/signup',{}));})().finally(()=>pendingAuth=null);
+ return (await pendingAuth).access_token;
+}
+async function rpc(action,extra={}){return request('/rest/v1/rpc/family_quiz',{p_action:action,p:{mode,code,...extra}},await access())}
+function names(s){return '<div class="names">'+(s.names||[]).map(n=>'<span>'+esc(n)+'</span>').join('')+'</div>'}
+function teamCards(s){return '<div class="grid">'+teams.map((name,i)=>'<div class="card '+colors[i]+'"><strong>'+name+'</strong><div class="count">'+s.teams[i]+'</div><div class="balloons" aria-hidden="true">'+'<span></span>'.repeat(s.teams[i])+'</div></div>').join('')+'</div>'}
+function stats(s){const compare=s.teamCorrect[0]*s.teams[1]-s.teamCorrect[1]*s.teams[0];const label=s.teams.every(Boolean)?(compare===0?'Ничья':'Победила команда «'+teams[compare>0?0:1]+'»'):'Личный зачёт';return s.options.map((x,i)=>{let percent=s.answered?Math.round(100*s.distribution[i]/s.answered):0;return '<div class="bar" style="--width:'+percent+'%;--fill:'+(s.correct===i?'#dce9cc':'#d5e8ef')+'"><strong>'+esc(x)+'</strong><span>'+s.distribution[i]+' · '+percent+'%</span></div>'}).join('')+'<p>'+label+' · '+s.teamCorrect[0]+' из '+s.teams[0]+' / '+s.teamCorrect[1]+' из '+s.teams[1]+'</p>'}
+function stage(){
+ const s=state;
+ if(mode==='home')return heading('Кого мы ждём?','Прогнозы, семейный квиз и шарики на память.')+'<a class="button primary" href="'+esc(url('a'))+'">Вход администратора</a>';
+ if(mode==='admin'&&!session)return heading('Панель игры')+'<form data-form="login" class="card"><label>Почта<input name="email" type="email" autocomplete="username" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Войти</button></form>';
+ if(!s)return heading('Открываем комнату…');
+ const phase=s.phase;
+ const count=phase==='vote'?'Проголосовали '+s.voted+' из '+s.joined:['question','results'].includes(phase)?'Ответили '+s.answered+' из '+s.eligible:'Гостей в комнате: '+s.joined;
+ if(mode==='admin'){
+  if(phase==='empty')return heading('Панель игры')+btn('Создать комнату','create','primary')+' '+btn('Выйти','logout');
+  const titles={lobby:'Сбор гостей',vote:'Первый прогноз',stickers:'Пауза для наклеек',question:'Идёт квиз',results:'Итоги квиза'};
+  const next={lobby:'Начать голосование',vote:'Показать команды',stickers:'Открыть вопрос',question:'Завершить вопрос'}[phase];
+  return heading(titles[phase],count)+(phase==='lobby'?names(s):'')+(phase==='stickers'?teamCards(s):'')+(phase==='question'?'<p class="timer"></p>':'')+(phase==='results'?stats(s):'')+'<div class="actions">'+(next?btn(next,'advance','primary'):btn('Создать новую комнату','create','primary'))+link('Открыть ТВ',url('t',s.screen))+link('Открыть вход гостя',url('g',s.invite))+btn('Выйти','logout')+'</div>';
+ }
+ if(mode==='tv'){
+  if(phase==='lobby'){const target=url('g',s.invite);if(qrCache?.url!==target)qrCache={url:target,svg:qr(target)};return '<div class="grid lobby"><div>'+heading('Кого мы ждём?',count)+names(s)+'</div><div class="qr card">'+qrCache.svg+link('Подключиться к игре',target)+'</div></div>'}
+  if(phase==='vote')return heading('Мальчик или девочка?',count)+'<div class="grid"><div class="card blue">Мальчик</div><div class="card pink">Девочка</div></div>';
+  if(phase==='stickers')return heading('Шарики на плакат!','Наклейте шарик цвета своей команды.')+teamCards(s);
+  if(phase==='question')return '<p class="eyebrow">Сказки научным языком</p>'+heading(esc(s.question),'<span class="timer"></span> · '+count)+s.options.map(x=>'<p class="card">'+esc(x)+'</p>').join('');
+  return '<p class="eyebrow">Верный ответ</p>'+heading(esc(s.options[s.correct]),count)+stats(s);
+ }
+ if(phase==='join')return heading('Вход в игру')+'<form data-form="join" class="card"><label>Ваше имя<input name="name" required maxlength="30" placeholder="Например, Лена"></label><label>Кем приходитесь малышу (по желанию)<input name="relationship" maxlength="24"></label><button class="primary">Присоединиться</button></form>';
+ if(phase==='lobby')return heading('Вы в игре, '+esc(s.name)+'!','Взгляните на ТВ. Скоро начнём.');
+ if(phase==='vote')return s.team!=null?heading('Голос принят','Посмотрите на ТВ.'):heading('Мальчик или девочка?','Выберите свой прогноз.')+'<div class="grid">'+teams.map((x,i)=>btn(x,'vote-'+i,colors[i])).join('')+'</div>';
+ if(phase==='stickers')return s.team==null?heading('Время наклеек'):heading('Команда «'+teams[s.team]+'»','Наклейте шарик своего цвета на семейный плакат.');
+ if(phase==='question')return s.team==null?heading('Идёт квиз','Следите за вопросом на ТВ.'):s.answer!=null?heading('Ответ принят','Вы выбрали «'+esc(s.options[s.answer])+'».'):heading(esc(s.question),'<span class="timer"></span>')+'<div class="column">'+s.options.map((x,i)=>btn(esc(x),'answer-'+i)).join('')+'</div>';
+ return heading(esc(s.options[s.correct]),s.answer==null?'Верный ответ':s.answer===s.correct?'Вы угадали!':'Ваш выбор — «'+esc(s.options[s.answer])+'».');
+}
+function timer(){const t=game.querySelector('.timer');if(t&&state?.deadline)t.textContent=Math.max(0,Math.ceil((Date.parse(state.deadline)-Date.now()-offset)/1000))+' с'}
+function render(){const h=stage();if(h!==view){game.innerHTML=h;view=h}timer()}
+function update(next){state=next;if(next.serverTime)offset=Date.parse(next.serverTime)-Date.now();render()}
+async function refresh(){if(mode==='home'||busy||polling||(mode==='admin'&&!session)||state?.phase==='join')return;polling=true;const version=epoch;try{const next=await rpc('state');if(version===epoch){update(next);status.textContent=role;if(error.dataset.connection==='1')error.textContent=''}}catch(e){if(version===epoch){status.textContent='Переподключаемся…';if(!state){error.dataset.connection='1';error.textContent=e.message}}}finally{polling=false}}
+async function act(work){if(busy)return;busy=true;epoch++;error.textContent='';error.dataset.connection='0';game.querySelectorAll('button').forEach(b=>b.disabled=true);try{await work()}catch(e){error.textContent=e.message}finally{busy=false;game.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+game.addEventListener('submit',event=>{event.preventDefault();const fields=Object.fromEntries(new FormData(event.target));act(async()=>{if(event.target.dataset.form==='login'){save(await request('/auth/v1/token?grant_type=password',fields));try{update(await rpc('state'))}catch(e){save(null);render();throw e}}else update(await rpc('join',fields));})});
+game.addEventListener('click',event=>{const a=event.target.closest('[data-action]')?.dataset.action;if(!a)return;act(async()=>{if(a==='logout'){save(null);state=null;render();return}const [action,value]=a.split('-');const extra=value===undefined?{}:{choice:Number(value)};if(action==='advance'){extra.expected=state.phase;extra.code=state.room}update(await rpc(action,extra));})});
+// QR version 6-L, byte mode, mask 0.
+function qr(text){
+ const data=new TextEncoder().encode(text), bits=[];
+ if(data.length>134)return '<p>Откройте вход по ссылке.</p>';
+ const add=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};add(4,4);add(data.length,8);for(const v of data)add(v,8);add(0,4);
+ const bytes=[];for(let i=0;i<bits.length;i+=8)bytes.push(bits.slice(i,i+8).reduce((n,b)=>n*2+b,0));for(let i=0;bytes.length<136;i++)bytes.push(i%2?17:236);
+ function mul(a,b){let result=0;while(b){if(b&1)result^=a;a=(a<<1)^((a&128)?285:0);b>>>=1}return result}
+ let poly=[1], root=1;for(let i=0;i<18;i++){const next=Array(poly.length+1).fill(0);poly.forEach((x,j)=>{next[j]^=x;next[j+1]^=mul(x,root)});poly=next;root=mul(root,2)}
+ const blocks=[bytes.slice(0,68),bytes.slice(68)], checks=blocks.map(block=>{const remainder=[...block,...Array(18).fill(0)];for(let i=0;i<68;i++){const lead=remainder[i];poly.forEach((x,j)=>{remainder[i+j]^=mul(x,lead)})}return remainder.slice(-18)});
+ const words=[];for(const pair of [blocks,checks])for(let i=0;i<pair[0].length;i++)words.push(pair[0][i],pair[1][i]);
+ const n=41,g=Array.from({length:n},()=>Array(n).fill(null));const put=(x,y,v)=>{if(x>=0&&y>=0&&x<n&&y<n)g[y][x]=v};
+ for(const [cx,cy] of [[3,3],[37,3],[3,37]])for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){const r=Math.max(Math.abs(x),Math.abs(y));put(cx+x,cy+y,r!==2&&r!==4)}
+ for(let i=8;i<33;i++){put(6,i,i%2===0);put(i,6,i%2===0)}for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)put(34+x,34+y,Math.max(Math.abs(x),Math.abs(y))!==1);
+ const f=i=>(0x77c4>>>i)&1;for(let i=0;i<6;i++)put(8,i,f(i));put(8,7,f(6));put(8,8,f(7));put(7,8,f(8));for(let i=9;i<15;i++)put(14-i,8,f(i));for(let i=0;i<8;i++)put(n-1-i,8,f(i));for(let i=8;i<15;i++)put(8,n-15+i,f(i));put(8,n-8,true);
+ let bit=0,up=true;for(let right=n-1;right>0;right-=2){if(right===6)right--;for(let step=0;step<n;step++){const y=up?n-1-step:step;for(const x of [right,right-1]){if(g[y][x]!==null)continue;const raw=((words[bit>>>3]??0)>>>(7-bit%8))&1;put(x,y,raw^Number((x+y)%2===0));bit++}}up=!up}
+ return '<svg viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="QR-код для входа"><rect width="49" height="49" fill="white"/><path fill="#181715" d="'+g.map((row,y)=>row.map((dark,x)=>dark?'M'+(x+4)+' '+(y+4)+'h1v1h-1z':'').join('')).join('')+'"/></svg>';
+}
+status.textContent=role;render();refresh();if(mode!=='home'){setInterval(refresh,800);setInterval(timer,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}window.addEventListener('hashchange',()=>location.reload());
+</script></html>
