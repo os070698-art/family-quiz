@@ -1,0 +1,330 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Кого мы ждём?</title><style>
+:root{font:18px system-ui,sans-serif;color:#24234b;background:#fff6e7;--paper:#fffdf6;--line:#e9dccd;--rose:#f5c1d3;--blue:#c8e6fa}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 0% 12%,#f6bdd2b3,transparent 38%),radial-gradient(ellipse at 100% 19%,#b8dcf3d9,transparent 39%),radial-gradient(ellipse at 6% 100%,#afd8fac4,transparent 42%),radial-gradient(ellipse at 100% 100%,#f9c6d2b8,transparent 37%),#fff5df}
+.decor{position:fixed;inset:0;pointer-events:none;overflow:hidden}.decor i{position:absolute;width:clamp(58px,10vw,155px);aspect-ratio:.82;border-radius:48% 52% 51% 49%/44% 44% 56% 56%;background:radial-gradient(ellipse at 32% 22%,#fffc,transparent 45%),radial-gradient(ellipse at 76% 64%,var(--dark),transparent 71%),var(--light);box-shadow:inset 0 0 5px var(--dark);opacity:.68;transform:rotate(-10deg)}.decor i::after{content:'';position:absolute;left:48%;top:98%;height:67%;width:22%;border-left:1px solid var(--dark);border-radius:54%;transform:rotate(8deg)}.decor i:nth-child(3n+1){--light:#f8b6cc;--dark:#d67f9b}.decor i:nth-child(3n+2){--light:#bae4fa;--dark:#75afd4}.decor i:nth-child(3n){--light:#ffe597;--dark:#d5ad62}.decor i:nth-child(1){left:-4%;top:7%}.decor i:nth-child(2){left:-3%;top:41%}.decor i:nth-child(3){left:-4%;top:75%}.decor i:nth-child(4){right:-4%;top:38%}.decor i:nth-child(5){right:-3%;top:-8%}.decor i:nth-child(6){right:-4%;top:73%}
+.frame{position:relative;max-width:1320px;margin:auto;padding:clamp(14px,4vh,42px) clamp(12px,4.8vw,65px)}header{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:720;margin:0 4px 12px}header a,a{color:inherit}.panel,dialog{background:var(--paper);border:1px solid var(--line);border-radius:clamp(18px,3vw,38px);padding:clamp(17px,3.5vw,44px);box-shadow:0 12px 46px #8d545324}h1,h2,p{margin:0 0 .55em}h1,h2{line-height:1.1}h1{font-family:ui-rounded,system-ui,sans-serif;font-size:clamp(27px,6.1vmin,74px);font-weight:850;letter-spacing:-.035em}h2{font-size:clamp(20px,3.6vmin,40px)}p{line-height:1.45}.lead{font-size:clamp(16px,3vmin,34px);font-weight:650}.eyebrow{color:#5c5b77;font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.actions,.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.button,button{display:inline-grid;place-items:center;background:#fffdf8;color:#24234b;border:1px solid #d7cabc;border-radius:13px;min-height:44px;padding:10px 15px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.primary{background:#27254e;color:#fff}.danger{color:#a23c35}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #426d83;outline-offset:2px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards{display:grid;gap:8px}.card,.answer{border:1px solid var(--line);background:#fffdfa;border-radius:15px;padding:10px 14px;overflow-wrap:anywhere}.card h2{margin-bottom:4px}.blue{background:#e1f1fb}.pink{background:#f9e4ed}.correct{background:#e0eed8}.answer{position:relative;isolation:isolate;display:flex;justify-content:space-between;gap:8px;font-size:clamp(16px,3vmin,33px);font-weight:650;overflow:hidden}.answer::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--share,0%);background:#eed9f3;z-index:-1}.answer.correct::before{background:#c6e4ba}.count{font-variant-numeric:tabular-nums}.meter{display:inline-flex;align-items:center;gap:.35em;font-size:clamp(18px,3.4vmin,36px);font-weight:800}.glass{display:inline-block;animation:glass 2s ease-in-out infinite;transform-origin:center}@keyframes glass{0%,68%{transform:rotate(0)}92%,100%{transform:rotate(180deg)}}.paused .glass{animation-play-state:paused}.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.58fr);gap:18px;align-items:center}.guest-grid{display:grid;gap:6px;align-content:center}.guest-grid[data-pair=true]{grid-template-columns:repeat(2,minmax(0,1fr))}.guest-card{padding:6px 11px;min-width:0;overflow-wrap:anywhere}.guest-card strong,.guest-card small{display:block;line-height:1.13}.guest-card strong{font-size:clamp(16px,3.1vmin,36px)}.guest-card small{font-size:clamp(13px,2.1vmin,24px);color:#525171;margin-top:2px}.qr{display:block;text-align:center;margin:auto;width:min(100%,clamp(165px,40vh,370px));padding:8px;background:white;border-radius:19px;text-decoration:none;font-weight:750}.qr svg{width:100%;height:auto;display:block}.single{max-width:600px;margin:auto}.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:650}.form input,.form select,.form textarea{background:#fff;border:1px solid #bcb0a3;border-radius:10px;font:inherit;padding:9px;color:inherit;width:100%}.form textarea{min-height:86px;resize:vertical}.form details{margin-bottom:10px}.form summary{cursor:pointer}.ratings{display:grid;gap:8px}.punch{font-size:clamp(16px,2.8vmin,31px);font-weight:650}.score{font-size:clamp(25px,6vmin,62px);font-weight:850}.countdown{font-size:clamp(82px,22vmin,240px);font-weight:850}.reveal{text-align:center;padding-block:12vh}.notes{font-size:.86rem;color:#56556e}#error{color:#9a342b;margin:8px 4px 0;font-weight:650}#error:empty{display:none}dialog{max-width:min(500px,calc(100vw - 30px));color:inherit}dialog::backdrop{background:#25243e73}@media(max-width:575px){.lobby{grid-template-columns:1fr}.qr{grid-row:1;width:min(62vw,230px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+.celebration{border-radius:22px;background:radial-gradient(circle at 50% 55%,#fffefd,transparent 75%),var(--blue);animation:open-result .8s cubic-bezier(.19,1,.22,1) both}.celebration.pink{background:radial-gradient(circle at 50% 55%,#fffefd,transparent 75%),var(--rose)}@keyframes open-result{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+</style></head>
+<body><div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="frame"><header><a href="./">✿ Кого мы ждём?</a><span id="role"></span></header>
+<main id="game"></main><p id="error" role="alert"></p></div>
+<dialog id="close-room"><form method="dialog"><h2>Закрыть комнату?</h2><p>Гости больше не смогут войти по этому QR-коду.</p><div class="actions"><button value="cancel" autofocus>Отмена</button><button value="close">Закрыть комнату</button></div></form></dialog>
+<script>
+// Leave blank for node server.mjs. Fill both before publishing the separate v2 site.
+const config={supabaseUrl:'https://qehzhjnupeekwahtlduc.supabase.co',publishableKey:'sb_publishable_ZTrSMK8RCSHb9Ixfl59Cpg_DRGARnab'};
+
+
+const cloud=Boolean(config.supabaseUrl&&config.publishableKey);
+const storage=window.rehearsalStorage||sessionStorage;
+const args=new URLSearchParams(window.rehearsalHash??location.hash.slice(1));
+const mode=args.has('a')?'admin':args.has('t')?'tv':args.has('g')?'guest':'home';
+const code=args.get('t')||args.get('g')||'';
+const local=!cloud;
+const key='family-quiz-v2:'+mode+':'+code;
+let session=JSON.parse(storage.getItem(key)||'null'), pending;
+
+function signedIn(){return Boolean(session);}
+function logout(){session=null;storage.removeItem(key);}
+function link(kind,value=''){
+  const url=new URL(window.rehearsalBase||location.href);url.hash=new URLSearchParams({[kind]:value});return url.href;
+}
+async function request(path,data,token){
+  const response=await fetch((cloud?config.supabaseUrl:'')+path,{method:'POST',signal:AbortSignal.timeout(8000),
+    headers:{'Content-Type':'application/json',...(cloud?{apikey:config.publishableKey}:{}),...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});
+  const result=await response.json();
+  if(!response.ok)throw Error(result.error_description||result.msg||result.error||result.message||'Нет связи.');
+  return result;
+}
+function save(value){session=value;storage.setItem(key,JSON.stringify(value));return value;}
+async function login(email,password){
+  if(window.rehearsalCall)return save({token:'demo'});
+  return save(await request(cloud?'/auth/v1/token?grant_type=password':'/api/session',cloud?{email,password}:{mode,password}));
+}
+async function access(){
+  if(!cloud&&session)return session.token;
+  if(cloud&&session?.expires_at>Date.now()/1000+30)return session.access_token;
+  pending??=(async()=>{
+    if(cloud&&session?.refresh_token){
+      try{return save(await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}));}
+      catch(error){logout();if(mode==='admin')throw error;}
+    }
+    if(mode==='admin')throw Error('Войдите заново.');
+    return save(await request(cloud?'/auth/v1/signup':'/api/session',cloud?{}:{mode}));
+  })().finally(()=>{pending=null;});
+  const next=await pending;
+  return next.access_token||next.token;
+}
+async function call(command,data={}){
+  const input={mode,code,command,data};
+  if(window.rehearsalCall)return window.rehearsalCall(input);
+  return request(cloud?'/functions/v1/family-quiz-v2':'/api/room',input,await access());
+}
+
+// QR version 6-L, byte mode. A room URL can use up to 134 UTF-8 bytes.
+function qrSvg(value) {
+  const input = new TextEncoder().encode(value);
+  if (input.length > 134) throw new Error('Ссылка длиннее 134 байт. Используйте короткое имя репозитория.');
+  const bits = [];
+  const add = (number, count) => {
+    for (let i = count - 1; i >= 0; i--) bits.push((number >>> i) & 1);
+  };
+  add(4, 4);
+  add(input.length, 8);
+  for (const byte of input) add(byte, 8);
+  add(0, Math.min(4, 1088 - bits.length));
+  add(0, (8 - bits.length % 8) % 8);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    data.push(bits.slice(i, i + 8).reduce((number, bit) => number * 2 + bit, 0));
+  }
+  for (let i = 0; data.length < 136; i++) data.push(i % 2 ? 17 : 236);
+  const blocks = [data.slice(0, 68), data.slice(68)];
+  const parity = blocks.map(reedSolomon);
+  const words = [];
+  for (const pair of [blocks, parity]) {
+    for (let i = 0; i < pair[0].length; i++) words.push(pair[0][i], pair[1][i]);
+  }
+  const size = 41;
+  const grid = Array.from({length:size}, () => Array(size).fill(null));
+  const put = (x, y, dark) => {
+    if (x >= 0 && y >= 0 && x < size && y < size) grid[y][x] = dark;
+  };
+  for (const [cx, cy] of [[3,3],[37,3],[3,37]]) {
+    for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) {
+      const ring = Math.max(Math.abs(x), Math.abs(y));
+      put(cx+x, cy+y, ring !== 2 && ring !== 4);
+    }
+  }
+  for (let i = 8; i < size - 8; i++) {
+    put(6,i,i%2===0);
+    put(i,6,i%2===0);
+  }
+  for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) {
+    put(34+x,34+y,Math.max(Math.abs(x),Math.abs(y)) !== 1);
+  }
+  // Format information for error correction L and mask 0.
+  const format = i => (0x77c4 >>> i) & 1;
+  for (let i = 0; i < 6; i++) put(8,i,format(i));
+  put(8,7,format(6)); put(8,8,format(7)); put(7,8,format(8));
+  for (let i = 9; i < 15; i++) put(14-i,8,format(i));
+  for (let i = 0; i < 8; i++) put(size-1-i,8,format(i));
+  for (let i = 8; i < 15; i++) put(8,size-15+i,format(i));
+  put(8,size-8,true);
+  let bit = 0;
+  let up = true;
+  for (let right = size - 1; right > 0; right -= 2) {
+    if (right === 6) right--;
+    for (let step = 0; step < size; step++) {
+      const y = up ? size - 1 - step : step;
+      for (const x of [right,right-1]) {
+        if (grid[y][x] !== null) continue;
+        const raw = ((words[bit >>> 3] ?? 0) >>> (7 - bit % 8)) & 1;
+        put(x,y,raw ^ Number((x+y)%2===0));
+        bit++;
+      }
+    }
+    up = !up;
+  }
+  const path = grid.map((row,y) => row.map((dark,x) => dark ? `M${x+4} ${y+4}h1v1h-1z` : '').join('')).join('');
+  return `<svg viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="QR-код для входа"><rect width="49" height="49" fill="white"/><path d="${path}" fill="#181715"/></svg>`;
+}
+
+function multiply(a, b) {
+  let result = 0;
+  while (b) {
+    if (b & 1) result ^= a;
+    a = (a << 1) ^ ((a & 128) ? 285 : 0);
+    b >>>= 1;
+  }
+  return result;
+}
+
+function reedSolomon(block) {
+  let polynomial = [1];
+  let root = 1;
+  for (let i = 0; i < 18; i++) {
+    const next = Array(polynomial.length + 1).fill(0);
+    polynomial.forEach((coefficient, j) => {
+      next[j] ^= coefficient;
+      next[j+1] ^= multiply(coefficient, root);
+    });
+    polynomial = next;
+    root = multiply(root, 2);
+  }
+  const remainder = [...block, ...Array(18).fill(0)];
+  for (let i = 0; i < block.length; i++) {
+    const leading = remainder[i];
+    polynomial.forEach((coefficient, j) => { remainder[i+j] ^= multiply(coefficient, leading); });
+  }
+  return remainder.slice(-18);
+}
+
+
+
+const game=document.querySelector('#game'), error=document.querySelector('#error'), badge=document.querySelector('#role');
+const dialog=document.querySelector('#close-room');
+const labels=['Мальчик','Девочка'], colors=['blue','pink'];
+let state,html='',shownStep,offset=0,qrCache,busy=false,polling=false,epoch=0;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(title,command,value,primary=false)=>'<button type="button" class="'+(primary?'primary':'')+'" data-command="'+command+'"'+(value===undefined?'':' data-value="'+value+'"')+'>'+esc(title)+'</button>';
+const submit=title=>'<button class="primary">'+esc(title)+'</button>';
+const anchor=(title,href)=>'<a class="button" target="_blank" rel="noopener" href="'+esc(href)+'">'+esc(title)+'</a>';
+const title=(heading,description='',label='')=>(label?'<p class="eyebrow">'+esc(label)+'</p>':'')+'<h1>'+esc(heading)+'</h1>'+(description?'<p class="lead">'+esc(description)+'</p>':'');
+const form=(kind,fields)=>'<form class="form" data-form="'+kind+'">'+fields+'</form>';
+const list=(items,render,cls='cards')=>'<div class="'+cls+'">'+items.map(render).join('')+'</div>';
+const note=value=>'<p class="notes">'+esc(value)+'</p>';
+const guest=mode==='guest', admin=mode==='admin', tv=mode==='tv';
+badge.textContent={admin:'Администратор',tv:'Экран ТВ',guest:'Гость'}[mode]||'';
+const timer=(s)=>s.deadline||s.paused?'<span class="meter '+(s.paused?'paused':'')+'"><span class="glass" aria-hidden="true">⌛</span><span data-timer></span></span>':'';
+const count=(s,verb='Ответили')=>'<span>'+verb+' '+(s.received||0)+' из '+s.eligible+'</span>';
+const timed=(s,verb)=>'<div class="meta">'+timer(s)+(verb?count(s,verb):'')+'</div>';
+function setup(s){
+  return '<details class="form"><summary>Заполнить «Мама или папа?»</summary>'+note('Оставьте ответ пустым, если хотите провести вопрос как опрос.')+form('family',
+    s.family.map((q,i)=>'<div class="card"><label>'+esc(q.title)+'<select name="correct'+i+'"><option value="">Опрос</option><option value="0"'+(q.correct===0?' selected':'')+'>Мама</option><option value="1"'+(q.correct===1?' selected':'')+'>Папа</option></select></label>'
+      +'<label>История для ТВ<input name="note'+i+'" maxlength="140" value="'+esc(q.note)+'"></label></div>').join('')+submit('Сохранить ответы'))+'</details>';
+}
+function lobby(s){
+  if(guest)return s.joinedSelf?title('Вы в игре, '+s.name+'!','Посмотрите на ТВ. Скоро начнём.'):title('Вход в игру')+form('join','<label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="30"></label><label>Кем приходитесь малышу? <small>По желанию</small><input name="relationship" maxlength="24"></label>'+submit('Присоединиться'));
+  const people='<div class="guest-grid" data-pair="'+(s.guests.length>=5)+'">'+s.guests.map(g=>'<div class="card guest-card"><strong>'+esc(g.name)+'</strong>'+(g.relationship?'<small>'+esc(g.relationship)+'</small>':'')+'</div>').join('')+'</div>';
+  const locations=window.rehearsalCall?'':anchor('Открыть ТВ',link('t',s.screen))+anchor('Открыть вход гостя',link('g',s.invite));
+  if(admin)return title('Сбор гостей','Гостей в комнате: '+s.joined)+people+'<div class="actions">'+locations+'</div>'+setup(s);
+  const target=link('g',s.invite);
+  if(!window.rehearsalCall&&qrCache?.target!==target)qrCache={target,svg:qrSvg(target)};
+  return title('Кого мы ждём?',s.joined?'Гостей в комнате: '+s.joined:'Ждём гостей')+'<div class="lobby">'+(s.joined?people:note('Имена появятся после входа.'))
+    +(window.rehearsalCall?'<p>Откройте соседние панели гостей.</p>':'<a class="qr" href="'+esc(target)+'" target="_blank" rel="noopener">'+qrCache.svg+'Сканируйте QR</a>')+'</div>';
+}
+function teams(s){
+  return list(labels,(x,i)=>'<div class="card '+colors[i]+'"><h2>'+x+'</h2><div class="score">'+s.teamSizes[i]+'</div></div>','two');
+}
+function quizScore(s){
+  if(guest)return '<p class="score">'+s.personal+' из '+s.quizTotal+'</p><p>Ваш личный результат</p>';
+  const [a,b]=s.scores;
+  const d=a.points*b.max-b.points*a.max;
+  return list(s.scores,(item,i)=>'<div class="card '+colors[i]+'"><h2>'+labels[i]+'</h2><div class="score">'+(item.max?Math.round(item.points/item.max*100)+'%':'—')+'</div>'+item.points+' из '+item.max+'</div>','two')+
+    '<p class="lead">'+(a.max&&b.max?d===0?'Ничья':'Победила команда «'+labels[d>0?0:1]+'»':'Личный зачёт')+'</p>'+
+    (s.quizWinners.length?note('Лучший личный результат: '+s.quizWinners.join(', ')):'');
+}
+function ratingScore(s){
+  if(!s.ratings.length)return note('Для этой номинации не хватило участников или оценок.');
+  const best=Math.max(...s.ratings.map(r=>r.count));
+  return list(s.ratings,r=>'<div class="card '+colors[r.team]+'"><h2>'+esc(r.name)+'</h2><p class="score">'+(r.count/r.votes).toFixed(1).replace('.',',')+' ★</p><p>Оценок: '+r.votes+'</p></div>','two')+
+    '<p class="lead">Звезда ночной смены: '+esc(s.ratings.filter(r=>r.count===best).map(r=>r.name).join(', '))+'</p>';
+}
+function humorScore(s){
+  return s.editors.length?list(s.editors,r=>'<div class="card"><strong>'+esc(r.name)+'</strong> · '+r.count+' гол.</div>'):note('В этом блоке никто не получил голосов.');
+}
+function gamePage(s){
+  switch(s.phase){
+    case 'lobby':return lobby(s);
+    case 'forecast':return title('Мальчик или девочка?','Как думаете?')+timed(s,'Проголосовали')+(guest?(s.submitted?note('Голос принят.'):list(labels,(x,i)=>button(x,'forecast',i),'two')):'');
+    case 'stickers':return title('Шарики на плакат!',guest&&s.team!==undefined?'Ваша команда — «'+labels[s.team]+'».':'Наклейте шарик цвета своей команды.')+teams(s);
+    case 'question': case 'questionResult': {
+      const result=s.phase==='questionResult';
+      return title(s.title,'',(s.block==='family'?'Мама или папа?':'Малыши удивляют')+' · '+(s.index+1)+' из '+s.total)+timed(s,'Ответили')+
+        (!result&&guest&&!s.submitted?list(s.options,(x,i)=>button(x,'answer',i)):'')+
+        (!result&&guest&&s.submitted?note('Ответ принят. Найдите счётчик на ТВ.'):'')+
+        (!result&&!guest?list(s.options,x=>'<div class="answer">'+esc(x)+'</div>'):'')+
+        (result?list(s.options,(x,i)=>'<div class="answer '+(s.correct===i?'correct':'')+'" style="--share:'+(s.received?Math.round(100*s.distribution[i]/s.received):0)+'%"><span>'+esc(x)+'</span><span>'+s.distribution[i]+'</span></div>')+
+          (s.note?'<p class="lead">'+esc(s.note)+'</p>':'')+(admin&&s.source?'<p><a href="'+esc(s.source)+'" target="_blank" rel="noopener">Источник</a></p>':''):'');
+    }
+    case 'quizResult':return title('Итоги квиза')+quizScore(s);
+    case 'volunteers':return title('Ночная операция','По одному добровольцу от каждой команды.')+timed(s)+list(labels,(x,i)=>'<div class="card '+colors[i]+'">'+x+' · '+esc(s.actors[i]||'Ждём добровольца')+'</div>','two')+(guest&&s.canVolunteer?button('Я выступаю','volunteer',undefined,true):'');
+    case 'actReady': case 'act':return title(s.phase==='act'?'Ваше время пошло!':'Готовится выступление',s.actors[s.activeTeam]+' · '+labels[s.activeTeam])+timed(s)+
+      (s.canAct?'<div class="card"><h2>'+esc(s.actTask[0])+'</h2><p>'+esc(s.actTask[1])+'</p></div>':note('Задание видно только выступающему.'))+
+      (s.canAct&&s.phase==='actReady'?button('Готов','ready',undefined,true):'');
+    case 'rating':return title('Насколько смешно получилось?')+timed(s,'Оценили')+(s.canRate&&!s.submitted?form('rating',s.actors.map((name,i)=>'<label>'+esc(name)+'<select name="stars'+i+'" required><option value="">Выберите оценку</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' ★</option>').join('')+'</select></label>').join('')+submit('Отдать оценки')):(guest?note(s.submitted?'Оценки приняты.':'Сегодня вас оценивают зрители.'):''));
+    case 'actResult':return title('Ночная операция','Итоги')+ratingScore(s);
+    case 'writing':return title(s.jokeTitle,s.prompt,'Срочно из детской · '+(s.round+1)+' из 3')+timed(s,'Написали')+(guest&&!s.submitted?form('write','<label>Ваша фраза<input name="text" maxlength="100" required></label>'+submit('Отправить')):(guest?note('Фраза принята.'):''));
+    case 'voting':return title('Выберите любимую шутку',s.jokeTitle,'Срочно из детской')+timed(s,'Проголосовали')+
+      (guest&&s.submitted?note('Голос принят.'):list(s.entries,e=>guest&&!e.own?button(e.text,'jokeVote',e.i):'<div class="card punch">'+esc(e.text)+(guest?' <small>Ваша фраза</small>':'')+'</div>',!guest&&s.entries.length>5?'two':'cards'));
+    case 'jokeResult':return title('Выбор семьи',s.jokeTitle)+timed(s)+
+      (s.winners.length?list(s.winners,e=>'<div class="card"><p class="punch">'+esc(e.text)+'</p><p>'+esc(e.name)+' · '+e.count+' гол.</p></div>'):note('В этом раунде голосов за шутки не было.'));
+    case 'humorResult':return title('Главред детской')+humorScore(s);
+    case 'finalBoard':return title('Пора узнать, кого мы ждём')+(guest?quizScore(s):'<h2>Прогноз семьи</h2>'+teams(s)+'<h2>Квиз</h2>'+quizScore(s)+'<h2>Ночная операция</h2>'+ratingScore(s)+'<h2>Главред детской</h2>'+humorScore(s));
+    case 'revealCountdown':return '<div class="reveal"><h1>Готовы?</h1><div class="countdown" data-timer></div></div>';
+    case 'awaitReveal':return '<div class="reveal">'+title('Пора открывать!','Приготовьте коробку или конверт.')+'</div>';
+    case 'revealed':return '<div class="reveal celebration '+colors[s.outcome]+'">'+title('Это '+labels[s.outcome].toLowerCase()+'!',guest?(s.team===s.outcome?'Ваш прогноз сбылся!':'Какое счастье!'):'Время для общего фото!')+'</div>';
+    default:return title('Ждём продолжения');
+  }
+}
+function adminControls(s){
+  if(!admin||!s.room)return '';
+  const next={lobby:'Начать голосование',stickers:'Запустить квиз',quizResult:'Начать «Ночную операцию»',volunteers:'Пропустить пантомиму',actReady:'Пропустить пантомиму',act:'Пропустить пантомиму',rating:'Завершить пантомиму',actResult:'Начать «Срочно из детской»',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
+  return '<div class="actions">'+(next&&!s.paused&&!(s.phase==='lobby'&&!s.joined)?button(next,'next',undefined,true):'')+
+    (s.paused?button('Продолжить','resume'):s.deadline&&s.phase!=='revealCountdown'?button('Пауза','pause'):'')+
+    (s.phase==='awaitReveal'?labels.map((x,i)=>button('Показать: '+x,'reveal',i,true)).join(''):'')+
+    button('Закрыть комнату','closeDialog')+button('Выйти','logout')+'</div>';
+}
+function render(){
+  let content;
+  if(mode==='home')content=title('Кого мы ждём?', 'Семейный праздник')+anchor('Вход администратора',link('a'));
+  else if(admin&&!signedIn())content=title('Вход администратора')+form('login',
+    (local?note('Код по умолчанию: rehearsal'):'<label>Почта<input type="email" name="email" required autocomplete="username"></label>')+
+    '<label>'+(local?'Код администратора':'Пароль')+'<input type="password" name="password" autocomplete="current-password" required></label>'+submit('Войти'));
+  else if(!state)content=title('Открываем комнату…');
+  else if(state.phase==='closed'||state.phase==='empty')content=title(state.phase==='closed'?'Комната закрыта':'Панель игры',admin?'':'Попросите администратора показать новый QR.')+(admin?button('Создать новую комнату','create',undefined,true)+' '+button('Выйти','logout'):'');
+  else if(guest&&!state.joinedSelf&&state.phase!=='lobby')content=title('Сбор гостей завершён','Следите за игрой на ТВ.');
+  else content=gamePage(state)+adminControls(state);
+  const next='<section class="panel '+(guest?'single':'')+'">'+content+'</section>';
+  if(html!==next){
+    const previousForm=game.querySelector('form[data-form]');
+    const previousDetails=game.querySelector('details');
+    const active=document.activeElement;
+    game.innerHTML=next;
+    const replacement=game.querySelector('form[data-form]');
+    if(shownStep===state?.step&&previousForm&&replacement&&previousForm.dataset.form===replacement.dataset.form){
+      if(previousDetails?.open)game.querySelector('details').open=true;
+      replacement.replaceWith(previousForm);
+      if(previousForm.contains(active))active.focus({preventScroll:true});
+    }
+    shownStep=state?.step;html=next;
+  }
+  renderClock();
+}
+function renderClock(){
+  if(!state)return;
+  for(const el of game.querySelectorAll('[data-timer]')){
+    if(state.paused){el.textContent='Пауза';continue;}
+    const seconds=Math.max(0,Math.ceil((state.deadline-Date.now()-offset)/1000));
+    el.textContent=state.phase==='revealCountdown'?seconds:seconds+' с';
+  }
+}
+function set(next){state=next;offset=next.now-Date.now();render();}
+async function poll(){
+  if(busy||polling||mode==='home'||(admin&&!signedIn())||(!admin&&state?.phase==='closed'))return;
+  polling=true;const version=epoch;
+  try{const next=await call('state');if(version===epoch&&!busy){set(next);if(error.dataset.connection==='yes')error.textContent='';}}
+  catch(e){if(version===epoch&&!busy){if(!signedIn()&&admin)render();if(!state){error.dataset.connection='yes';error.textContent=e.message;}}}
+  finally{polling=false;}
+}
+async function run(work){
+  if(busy)return;
+  busy=true;epoch++;error.dataset.connection='no';error.textContent='';
+  try{await work();}
+  catch(e){error.textContent=e.message;}
+  finally{busy=false;}
+}
+function send(command,data={}){return run(async()=>set(await call(command,{step:state?.step,room:state?.room,...data})));}
+game.addEventListener('submit',event=>{
+  event.preventDefault();
+  const f=Object.fromEntries(new FormData(event.target)), kind=event.target.dataset.form;
+  if(kind==='login')run(async()=>{await login(f.email,f.password);try{set(await call('state'));}catch(e){logout();render();throw e;}});
+  if(kind==='join'||kind==='write')send(kind,f);
+  if(kind==='rating')send(kind,{ratings:[Number(f.stars0),Number(f.stars1)]});
+  if(kind==='family'){event.target.closest('details').open=false;send(kind,{items:state.family.map((_,i)=>({correct:f['correct'+i]===''?null:Number(f['correct'+i]),note:f['note'+i]}))});}
+});
+game.addEventListener('click',event=>{
+  const b=event.target.closest('[data-command]'); if(!b)return;
+  const a=b.dataset.command;
+  if(a==='logout'){logout();state=null;render();return;}
+  if(a==='closeDialog'){dialog.returnValue='cancel';dialog.showModal();return;}
+  send(a,b.dataset.value===undefined?{}:{choice:Number(b.dataset.value)});
+});
+dialog.addEventListener('close',()=>{if(dialog.returnValue==='close')send('close');});
+window.addEventListener('hashchange',()=>location.reload());
+window.addEventListener('keydown',event=>{if(event.key.toLowerCase()==='f'&&!/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.();}});
+window.render_game_to_text=()=>JSON.stringify({mode,phase:state?.phase||'loading',received:state?.received,eligible:state?.eligible,joined:state?.joined});
+render();poll();setInterval(poll,750);setInterval(renderClock,200);
+
+</script></body></html>
