@@ -2,6 +2,44 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Кого мы ждём?</title>
 <style>
 :root{font:18px system-ui;color:#292821;background:#f8f3e9}*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,5vw,60px);min-height:100vh;max-width:1160px;background:radial-gradient(ellipse at 5% 100%,#e1ead3,transparent 48%),radial-gradient(ellipse at 100% 0%,#f5ded9,transparent 43%)}header{border-bottom:1px solid #dcd1c0;padding-bottom:14px;display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:650}main{padding-top:clamp(28px,6vh,70px)}h1,h2{font:normal clamp(2.1rem,6vw,5rem)/1.05 Georgia,serif;margin:0 0 18px}h2{font-size:1.5rem}p{line-height:1.5}a{color:inherit}button,.button{display:inline-grid;place-items:center;min-height:48px;border:1px solid #dcd1c0;border-radius:13px;padding:12px 18px;text-decoration:none;font:inherit;font-weight:700;background:#fffdf7;color:#292821;cursor:pointer}button.primary,.primary{background:#292821;color:white}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #477268;outline-offset:3px}form,.column{display:grid;gap:12px;max-width:530px}label{display:grid;gap:5px}input{padding:11px;font:inherit;border:1px solid #a79e8a;border-radius:10px;width:100%}.actions,.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.names span{padding:5px 12px;border-radius:99px;background:#fffdf7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{padding:20px;border:1px solid #dcd1c0;border-radius:20px;background:#fffdf7}.blue{background:#d5e8ef}.pink{background:#f3ced5}.balloons span{display:inline-block;border-radius:50%;width:20px;height:25px;margin:4px;background:#6d9eb6}.pink .balloons span{background:#c6798e}.count{font:normal 3rem Georgia}.qr{text-align:center}.qr svg{width:min(100%,285px);display:block;margin:0 auto 12px}.bar{padding:12px 16px;border:1px solid #dcd1c0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;background:linear-gradient(to right,var(--fill) var(--width),#fffdf7 var(--width))}#error{color:#912f27}.eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.12em}.timer{font-variant-numeric:tabular-nums}@media(max-width:580px){.lobby{grid-template-columns:1fr}}
+
+/* TV lobby: watercolor balloons and a guest grid that follows the room size. */
+body:has(.tv-lobby){max-width:none;margin:0;padding:0;background:#fff8e9;color:#22214d}
+body:has(.tv-lobby)>header{position:absolute;z-index:2;top:0;right:0;width:auto;border:0;padding:10px 16px;font-size:12px;color:#51516c}
+body:has(.tv-lobby)>header>span:first-child{display:none}
+body:has(.tv-lobby)>main{padding:0}
+body:has(.tv-lobby)>#error:empty{display:none}
+.tv-lobby{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;align-content:center;gap:clamp(14px,3vh,38px);padding:clamp(20px,4vh,55px) clamp(22px,8vw,145px);background:radial-gradient(ellipse at 5% 18%,#f7c9d9bd,transparent 31%),radial-gradient(ellipse at 97% 13%,#b8dcf3b2,transparent 32%),radial-gradient(ellipse at 12% 102%,#b8dcf3a1,transparent 36%),radial-gradient(ellipse at 99% 103%,#f6c0cbb5,transparent 34%),radial-gradient(ellipse at 50% 5%,#ffedb694,transparent 33%),#fff9ee}
+.tv-lobby::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.26;pointer-events:none;background:repeating-radial-gradient(ellipse at 9% 7%,#ffffff 0 1px,transparent 1px 5px);background-size:13px 17px}
+.tv-lobby-heading,.tv-lobby-content{position:relative;z-index:1;width:min(100%,1320px);margin-inline:auto}
+.tv-lobby-heading{text-align:center}
+.tv-lobby-heading h1{font-family:ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-weight:850;font-size:clamp(36px,8.5vmin,106px);letter-spacing:-.05em;line-height:1.05;margin:0 0 .16em}
+.tv-lobby-heading p{margin:0;font-weight:720;font-size:clamp(21px,4vmin,46px);line-height:1.2;color:#34345f}
+.tv-lobby-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.67fr);align-items:center;gap:clamp(20px,5vw,72px)}
+.tv-guests{--columns:1;--name-size:clamp(24px,5vmin,55px);--row-height:clamp(44px,8.1vh,92px);display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(7px,1.35vh,16px);list-style:none;margin:0;padding:0}
+.tv-guests[data-density='paired']{--columns:2;--name-size:clamp(21px,4.15vmin,46px);--row-height:clamp(42px,8vh,84px)}
+.tv-guests[data-density='compact']{--columns:2;--name-size:clamp(19px,3.7vmin,41px);--row-height:clamp(37px,7vh,72px)}
+.tv-guests li{display:grid;align-content:center;min-height:var(--row-height);background:#fffdfa;border:1px solid #f7ebde;border-radius:clamp(12px,2.6vh,30px);padding:clamp(5px,1vh,11px) clamp(10px,2.15vw,35px);font-size:var(--name-size);font-weight:820;line-height:1.06;letter-spacing:-.033em;overflow-wrap:anywhere;box-shadow:0 4px 16px #a8615820}
+.tv-guests .tv-long-name{font-size:calc(var(--name-size)*.76);letter-spacing:-.025em}
+.tv-waiting{justify-self:center;text-align:center;margin:0;padding:20px;font-size:clamp(18px,3vmin,34px);font-weight:630;color:#3c3c65}
+.tv-code{justify-self:center;text-align:center;width:min(100%,clamp(176px,44vh,410px));padding:clamp(8px,1.6vh,19px);background:#fffdfa;border:1px solid #fff;border-radius:clamp(14px,3vh,30px);box-shadow:0 7px 24px #965a5d24;color:#22214d;text-decoration:none}
+.tv-code svg{display:block;width:100%;height:auto;aspect-ratio:1;margin:auto;background:#fff;image-rendering:pixelated}
+.tv-code span{display:block;margin:4px 0;font-size:clamp(16px,3.1vmin,34px);font-weight:820;line-height:1.1}
+.tv-balloons{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.tv-balloon{position:absolute;width:clamp(64px,10vw,180px);aspect-ratio:.81;left:var(--x);top:var(--y);transform:rotate(var(--tilt));border-radius:47% 53% 48% 51% / 44% 47% 55% 56%;background:radial-gradient(ellipse at 31% 25%,#fff9 1%,transparent 37%),radial-gradient(ellipse at 75% 67%,var(--deep) 0%,transparent 59%),radial-gradient(ellipse at 13% 79%,var(--deep),transparent 56%),var(--light);box-shadow:inset 0 0 2px 1px var(--deep),inset -9px -11px 19px #fff4;opacity:.73}
+.tv-balloon:nth-child(3n+1){--light:#f8aabf;--deep:#ec5d85}
+.tv-balloon:nth-child(3n+2){--light:#afdff5;--deep:#60a9dd}
+.tv-balloon:nth-child(3n){--light:#ffe39a;--deep:#f1b539}
+.tv-balloon::before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-radial-gradient(ellipse at 29% 48%,#fff4 0 1px,transparent 1px 4px);background-size:9px 13px;opacity:.58}
+.tv-balloon::after{content:'';position:absolute;left:50%;top:98%;width:24%;height:60%;border-left:1px solid var(--deep);border-radius:55%;transform:rotate(8deg)}
+.tv-balloon:nth-child(1){--x:-4%;--y:9%;--tilt:-14deg}
+.tv-balloon:nth-child(2){--x:-3.7%;--y:40%;--tilt:12deg}
+.tv-balloon:nth-child(3){--x:-3.1%;--y:70%;--tilt:-10deg}
+.tv-balloon:nth-child(4){--x:95%;--y:40%;--tilt:15deg}
+.tv-balloon:nth-child(5){--x:93.7%;--y:-8%;--tilt:-11deg}
+.tv-balloon:nth-child(6){--x:96%;--y:77%;--tilt:13deg}
+@media(max-width:650px) and (orientation:portrait){.tv-lobby{padding:24px 16px}.tv-lobby-content{grid-template-columns:1fr;gap:16px}.tv-code{grid-row:1;width:min(64vw,240px)}.tv-guests{--row-height:43px}.tv-balloon{opacity:.45}}
+@media(max-height:600px) and (orientation:landscape){.tv-lobby{gap:12px;padding-block:12px}.tv-guests{gap:6px}.tv-guests li{padding-block:4px}.tv-code{width:min(100%,44vh)}}
 </style>
 <header><span>✿ Семейный праздник</span><span id="status" role="status"></span></header><main id="game"></main><p id="error" role="alert"></p>
 <script>
@@ -32,6 +70,17 @@ async function rpc(action,extra={}){return request('/rest/v1/rpc/family_quiz',{p
 function names(s){return '<div class="names">'+(s.names||[]).map(n=>'<span>'+esc(n)+'</span>').join('')+'</div>'}
 function teamCards(s){return '<div class="grid">'+teams.map((name,i)=>'<div class="card '+colors[i]+'"><strong>'+name+'</strong><div class="count">'+s.teams[i]+'</div><div class="balloons" aria-hidden="true">'+'<span></span>'.repeat(s.teams[i])+'</div></div>').join('')+'</div>'}
 function stats(s){const compare=s.teamCorrect[0]*s.teams[1]-s.teamCorrect[1]*s.teams[0];const label=s.teams.every(Boolean)?(compare===0?'Ничья':'Победила команда «'+teams[compare>0?0:1]+'»'):'Личный зачёт';return s.options.map((x,i)=>{let percent=s.answered?Math.round(100*s.distribution[i]/s.answered):0;return '<div class="bar" style="--width:'+percent+'%;--fill:'+(s.correct===i?'#dce9cc':'#d5e8ef')+'"><strong>'+esc(x)+'</strong><span>'+s.distribution[i]+' · '+percent+'%</span></div>'}).join('')+'<p>'+label+' · '+s.teamCorrect[0]+' из '+s.teams[0]+' / '+s.teamCorrect[1]+' из '+s.teams[1]+'</p>'}
+function tvLobby(s){
+ const target=url('g',s.invite);
+ if(qrCache?.url!==target)qrCache={url:target,svg:qr(target)};
+ const guests=s.names||[];
+ const density=guests.length<=4?'open':guests.length<=8?'paired':'compact';
+ const count=s.joined;
+ const plural=count%100>=11&&count%100<=14?'гостей':count%10===1?'гость':count%10>=2&&count%10<=4?'гостя':'гостей';
+ const label=count?(plural==='гость'?'Подключился ':'Подключились ')+count+' '+plural:'Ждём гостей';
+ const roster=guests.length?'<ul class="tv-guests" data-density="'+density+'" aria-label="Подключившиеся гости">'+guests.map(name=>'<li'+(name.length>14?' class="tv-long-name"':'')+'>'+esc(name)+'</li>').join('')+'</ul>':'<p class="tv-waiting">Имена появятся здесь</p>';
+ return '<section class="tv-lobby"><div class="tv-balloons" aria-hidden="true">'+'<i class="tv-balloon"></i>'.repeat(6)+'</div><div class="tv-lobby-heading"><h1>Кого мы ждём?</h1><p>'+label+'</p></div><div class="tv-lobby-content">'+roster+'<a class="tv-code" target="_blank" rel="noopener" aria-label="Подключиться к игре" href="'+esc(target)+'">'+qrCache.svg+'<span>Сканируйте QR</span></a></div></section>';
+}
 function stage(){
  const s=state;
  if(mode==='home')return heading('Кого мы ждём?','Прогнозы, семейный квиз и шарики на память.')+'<a class="button primary" href="'+esc(url('a'))+'">Вход администратора</a>';
@@ -46,7 +95,7 @@ function stage(){
   return heading(titles[phase],count)+(phase==='lobby'?names(s):'')+(phase==='stickers'?teamCards(s):'')+(phase==='question'?'<p class="timer"></p>':'')+(phase==='results'?stats(s):'')+'<div class="actions">'+(next?btn(next,'advance','primary'):btn('Создать новую комнату','create','primary'))+link('Открыть ТВ',url('t',s.screen))+link('Открыть вход гостя',url('g',s.invite))+btn('Выйти','logout')+'</div>';
  }
  if(mode==='tv'){
-  if(phase==='lobby'){const target=url('g',s.invite);if(qrCache?.url!==target)qrCache={url:target,svg:qr(target)};return '<div class="grid lobby"><div>'+heading('Кого мы ждём?',count)+names(s)+'</div><div class="qr card">'+qrCache.svg+link('Подключиться к игре',target)+'</div></div>'}
+  if(phase==='lobby')return tvLobby(s);
   if(phase==='vote')return heading('Мальчик или девочка?',count)+'<div class="grid"><div class="card blue">Мальчик</div><div class="card pink">Девочка</div></div>';
   if(phase==='stickers')return heading('Шарики на плакат!','Наклейте шарик цвета своей команды.')+teamCards(s);
   if(phase==='question')return '<p class="eyebrow">Сказки научным языком</p>'+heading(esc(s.question),'<span class="timer"></span> · '+count)+s.options.map(x=>'<p class="card">'+esc(x)+'</p>').join('');
@@ -62,7 +111,7 @@ function stage(){
 function timer(){const t=game.querySelector('.timer');if(t&&state?.deadline)t.textContent=Math.max(0,Math.ceil((Date.parse(state.deadline)-Date.now()-offset)/1000))+' с'}
 function render(){const h=stage();if(h!==view){game.innerHTML=h;view=h}timer()}
 function update(next){state=next;if(next.serverTime)offset=Date.parse(next.serverTime)-Date.now();render()}
-async function refresh(){if(mode==='home'||busy||polling||(mode==='admin'&&!session)||state?.phase==='join')return;polling=true;const version=epoch;try{const next=await rpc('state');if(version===epoch){update(next);status.textContent=role;if(error.dataset.connection==='1')error.textContent=''}}catch(e){if(version===epoch){status.textContent='Переподключаемся…';if(!state){error.dataset.connection='1';error.textContent=e.message}}}finally{polling=false}}
+async function refresh(){if(mode==='home'||busy||polling||(mode==='admin'&&!session)||state?.phase==='join')return;polling=true;const version=epoch;try{const next=await rpc('state');if(version===epoch){update(next);status.textContent=mode==='tv'&&next.phase==='lobby'?'':role;if(error.dataset.connection==='1')error.textContent=''}}catch(e){if(version===epoch){status.textContent='Переподключаемся…';if(!state){error.dataset.connection='1';error.textContent=e.message}}}finally{polling=false}}
 async function act(work){if(busy)return;busy=true;epoch++;error.textContent='';error.dataset.connection='0';game.querySelectorAll('button').forEach(b=>b.disabled=true);try{await work()}catch(e){error.textContent=e.message}finally{busy=false;game.querySelectorAll('button').forEach(b=>b.disabled=false)}}
 game.addEventListener('submit',event=>{event.preventDefault();const fields=Object.fromEntries(new FormData(event.target));act(async()=>{if(event.target.dataset.form==='login'){save(await request('/auth/v1/token?grant_type=password',fields));try{update(await rpc('state'))}catch(e){save(null);render();throw e}}else update(await rpc('join',fields));})});
 game.addEventListener('click',event=>{const a=event.target.closest('[data-action]')?.dataset.action;if(!a)return;act(async()=>{if(a==='logout'){save(null);state=null;render();return}const [action,value]=a.split('-');const extra=value===undefined?{}:{choice:Number(value)};if(action==='advance'){extra.expected=state.phase;extra.code=state.room}update(await rpc(action,extra));})});
