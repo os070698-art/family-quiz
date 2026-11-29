@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Кого мы ждём?</title>
 <style>
-:root{font:18px system-ui;color:#292821;background:#f8f3e9}*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,5vw,60px);min-height:100vh;max-width:1160px;background:radial-gradient(ellipse at 5% 100%,#e1ead3,transparent 48%),radial-gradient(ellipse at 100% 0%,#f5ded9,transparent 43%)}header{border-bottom:1px solid #dcd1c0;padding-bottom:14px;display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:650}main{padding-top:clamp(28px,6vh,70px)}h1,h2{font:normal clamp(2.1rem,6vw,5rem)/1.05 Georgia,serif;margin:0 0 18px}h2{font-size:1.5rem}p{line-height:1.5}a{color:inherit}button,.button{display:inline-grid;place-items:center;min-height:48px;border:1px solid #dcd1c0;border-radius:13px;padding:12px 18px;text-decoration:none;font:inherit;font-weight:700;background:#fffdf7;color:#292821;cursor:pointer}button.primary,.primary{background:#292821;color:white}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #477268;outline-offset:3px}form,.column{display:grid;gap:12px;max-width:530px}label{display:grid;gap:5px}input{padding:11px;font:inherit;border:1px solid #a79e8a;border-radius:10px;width:100%}.actions,.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.names span{padding:5px 12px;border-radius:99px;background:#fffdf7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{padding:20px;border:1px solid #dcd1c0;border-radius:20px;background:#fffdf7}.blue{background:#d5e8ef}.pink{background:#f3ced5}.balloons span{display:inline-block;border-radius:50%;width:20px;height:25px;margin:4px;background:#6d9eb6}.pink .balloons span{background:#c6798e}.count{font:normal 3rem Georgia}.qr{text-align:center}.qr svg{width:min(100%,285px);display:block;margin:0 auto 12px}.bar{padding:12px 16px;border:1px solid #dcd1c0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;background:linear-gradient(to right,var(--fill) var(--width),#fffdf7 var(--width))}#error{color:#912f27}.eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.12em}.timer{font-variant-numeric:tabular-nums}@media(max-width:580px){.lobby{grid-template-columns:1fr}}
+:root{font:18px system-ui;color:#292821;background:#f8f3e9}*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,5vw,60px);min-height:100vh;max-width:1160px;background:radial-gradient(ellipse at 5% 100%,#e1ead3,transparent 48%),radial-gradient(ellipse at 100% 0%,#f5ded9,transparent 43%)}header{border-bottom:1px solid #dcd1c0;padding-bottom:14px;display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:650}main{padding-top:clamp(28px,6vh,70px)}h1,h2{font:normal clamp(2.1rem,6vw,5rem)/1.05 Georgia,serif;margin:0 0 18px}h2{font-size:1.5rem}p{line-height:1.5}a{color:inherit}button,.button{display:inline-grid;place-items:center;min-height:48px;border:1px solid #dcd1c0;border-radius:13px;padding:12px 18px;text-decoration:none;font:inherit;font-weight:700;background:#fffdf7;color:#292821;cursor:pointer}button.primary,.primary{background:#292821;color:white}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #477268;outline-offset:3px}form,.column{display:grid;gap:12px;max-width:530px}label{display:grid;gap:5px}input{padding:11px;font:inherit;border:1px solid #a79e8a;border-radius:10px;width:100%}.actions,.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.names span{padding:5px 12px;border-radius:99px;background:#fffdf7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{padding:20px;border:1px solid #dcd1c0;border-radius:20px;background:#fffdf7}.blue{background:#d5e8ef}.pink{background:#f3ced5}.balloons span{display:inline-block;border-radius:50%;width:20px;height:25px;margin:4px;background:#6d9eb6}.pink .balloons span{background:#c6798e}.count{font:normal 3rem Georgia}.qr{text-align:center}.qr svg{width:min(100%,285px);display:block;margin:0 auto 12px}.bar{padding:12px 16px;border:1px solid #dcd1c0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;background:linear-gradient(to right,var(--fill) var(--width),#fffdf7 var(--width))}button.close-room{color:#90362b;border-color:#dfb3ab}#error{color:#912f27}.eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.12em}.timer{font-variant-numeric:tabular-nums}@media(max-width:580px){.lobby{grid-template-columns:1fr}}
 
 /* TV lobby: watercolor balloons and a guest grid that follows the room size. */
 body:has(.tv-lobby){max-width:none;margin:0;padding:0;background:#fff8e9;color:#22214d}
@@ -96,12 +96,16 @@ function stage(){
  if(mode==='admin'&&!session)return heading('Панель игры')+'<form data-form="login" class="card"><label>Почта<input name="email" type="email" autocomplete="username" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Войти</button></form>';
  if(!s)return heading('Открываем комнату…');
  const phase=s.phase;
+ if(phase==='closed'){
+  if(mode==='admin')return heading('Комната закрыта','Создайте новую комнату, чтобы получить новый QR-код.')+'<div class="actions">'+btn('Создать новую комнату','create','primary')+btn('Выйти','logout')+'</div>';
+  return heading('Комната закрыта','Для новой игры попросите администратора показать новый QR-код.');
+ }
  const count=phase==='vote'?'Проголосовали '+s.voted+' из '+s.joined:['question','results'].includes(phase)?'Ответили '+s.answered+' из '+s.eligible:'Гостей в комнате: '+s.joined;
  if(mode==='admin'){
   if(phase==='empty')return heading('Панель игры')+btn('Создать комнату','create','primary')+' '+btn('Выйти','logout');
   const titles={lobby:'Сбор гостей',vote:'Первый прогноз',stickers:'Пауза для наклеек',question:'Идёт квиз',results:'Итоги квиза'};
   const next={lobby:'Начать голосование',vote:'Показать команды',stickers:'Открыть вопрос',question:'Завершить вопрос'}[phase];
-  return heading(titles[phase],count)+(phase==='lobby'?names(s):'')+(phase==='stickers'?teamCards(s):'')+(phase==='question'?'<p class="timer"></p>':'')+(phase==='results'?stats(s):'')+'<div class="actions">'+(next?btn(next,'advance','primary'):btn('Создать новую комнату','create','primary'))+link('Открыть ТВ',url('t',s.screen))+link('Открыть вход гостя',url('g',s.invite))+btn('Выйти','logout')+'</div>';
+  return heading(titles[phase],count)+(phase==='lobby'?names(s):'')+(phase==='stickers'?teamCards(s):'')+(phase==='question'?'<p class="timer"></p>':'')+(phase==='results'?stats(s):'')+'<div class="actions">'+(next?btn(next,'advance','primary'):'')+link('Открыть ТВ',url('t',s.screen))+link('Открыть вход гостя',url('g',s.invite))+btn('Закрыть комнату','close','close-room')+btn('Выйти','logout')+'</div>';
  }
  if(mode==='tv'){
   if(phase==='lobby')return tvLobby(s);
@@ -120,10 +124,22 @@ function stage(){
 function timer(){const t=game.querySelector('.timer');if(t&&state?.deadline)t.textContent=Math.max(0,Math.ceil((Date.parse(state.deadline)-Date.now()-offset)/1000))+' с'}
 function render(){const h=stage();if(h!==view){game.innerHTML=h;view=h}timer()}
 function update(next){state=next;if(next.serverTime)offset=Date.parse(next.serverTime)-Date.now();render()}
-async function refresh(){if(mode==='home'||busy||polling||(mode==='admin'&&!session)||state?.phase==='join')return;polling=true;const version=epoch;try{const next=await rpc('state');if(version===epoch){update(next);status.textContent=mode==='tv'&&next.phase==='lobby'?'':role;if(error.dataset.connection==='1')error.textContent=''}}catch(e){if(version===epoch){status.textContent='Переподключаемся…';if(!state){error.dataset.connection='1';error.textContent=e.message}}}finally{polling=false}}
+async function refresh(){if(mode==='home'||busy||polling||(mode==='admin'&&!session)||(mode!=='admin'&&state?.phase==='closed'))return;polling=true;const version=epoch;try{const next=await rpc('state');if(version===epoch){update(next);status.textContent=mode==='tv'&&next.phase==='lobby'?'':role;if(error.dataset.connection==='1')error.textContent=''}}catch(e){if(version===epoch){status.textContent='Переподключаемся…';if(!state){error.dataset.connection='1';error.textContent=e.message}}}finally{polling=false}}
 async function act(work){if(busy)return;busy=true;epoch++;error.textContent='';error.dataset.connection='0';game.querySelectorAll('button').forEach(b=>b.disabled=true);try{await work()}catch(e){error.textContent=e.message}finally{busy=false;game.querySelectorAll('button').forEach(b=>b.disabled=false)}}
 game.addEventListener('submit',event=>{event.preventDefault();const fields=Object.fromEntries(new FormData(event.target));act(async()=>{if(event.target.dataset.form==='login'){save(await request('/auth/v1/token?grant_type=password',fields));try{update(await rpc('state'))}catch(e){save(null);render();throw e}}else update(await rpc('join',fields));})});
-game.addEventListener('click',event=>{const a=event.target.closest('[data-action]')?.dataset.action;if(!a)return;act(async()=>{if(a==='logout'){save(null);state=null;render();return}const [action,value]=a.split('-');const extra=value===undefined?{}:{choice:Number(value)};if(action==='advance'){extra.expected=state.phase;extra.code=state.room}update(await rpc(action,extra));})});
+game.addEventListener('click',event=>{
+ const a=event.target.closest('[data-action]')?.dataset.action;
+ if(!a)return;
+ if(a==='close'&&!window.confirm('Закрыть комнату? Гости больше не смогут войти по текущему QR-коду.'))return;
+ act(async()=>{
+  if(a==='logout'){save(null);state=null;render();return}
+  const [action,value]=a.split('-');
+  const extra=value===undefined?{}:{choice:Number(value)};
+  if(action==='advance'){extra.expected=state.phase;extra.code=state.room}
+  if(action==='close')extra.code=state.room;
+  update(await rpc(action,extra));
+ });
+});
 // QR version 6-L, byte mode, mask 0.
 function qr(text){
  const data=new TextEncoder().encode(text), bits=[];
