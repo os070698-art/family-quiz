@@ -189,6 +189,7 @@ function reedSolomon(block) {
 const game=document.querySelector('#game'), error=document.querySelector('#error'), badge=document.querySelector('#role');
 const dialog=document.querySelector('#close-room');
 const labels=['Мальчик','Девочка'], colors=['blue','pink'];
+const jokeRatings=['Могло быть лучше','Улыбнуло:)','Смешно, не могу!'];
 const actTitle='Объясни трёхлетке', humorTitle='Смехлыст';
 let state,html='',shownStep,offset=0,qrCache,busy=false,polling=false,epoch=0;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -370,7 +371,7 @@ function humorTeamScore(s){
   return list(labels,(name,i)=>'<div class="card '+colors[i]+'"><strong>'+name+'</strong><div class="score">'+s.humorTeams[i]+'</div></div>','two');
 }
 function humorScore(s){
-  return humorTeamScore(s)+(s.editors.length?list(s.editors,r=>'<div class="card"><strong>'+esc(r.name)+'</strong> · '+r.count+' гол.</div>'):note('В этом блоке никто не получил голосов.'));
+  return humorTeamScore(s)+(s.editors.length?list(s.editors,r=>'<div class="card"><strong>'+esc(r.name)+'</strong> · '+r.count+' б.</div>'):note('В этом блоке никто не набрал баллов.'));
 }
 function showJoke(s){
   const archive=s.phase==='jokeArchive', vote=s.phase==='jokeVoting';
@@ -379,7 +380,7 @@ function showJoke(s){
   if(vote&&guest){
     if(s.ownJoke)controls=note('Это твоя реплика. Голосуют остальные.');
     else if(s.submitted)controls=note('Голос принят.');
-    else if(s.canVote&&!s.paused)controls='<div class="actions">'+button('Засмешило','jokeVote',1,true)+button('Пропустить','jokeVote',0)+'</div>';
+    else if(s.canVote&&!s.paused)controls=list([2,1,0],score=>button(jokeRatings[score],'jokeVote',score,score===2));
   }
   return title(heading,'',humorTitle+' · Раунд '+(s.round+1)+' · Реплика '+(s.jokeIndex+1)+' из '+s.jokeTotal)+
     (archive?'':note(s.prompt)+timed(s,vote?'Проголосовали':undefined))+
@@ -428,13 +429,16 @@ function gamePage(s){
         (guest?note(s.submitted?'Оценка принята.':s.canRate?'Ждём продолжения.':'Вашу пару оценивают зрители.'):''));
     case 'actRoundResult':return title('Итог раунда','','Раунд '+(s.activeTeam+1)+' из 2')+timed(s)+ratingCard(s.roundRating);
     case 'actResult':return title(actTitle,'Итоги')+ratingScore(s);
+    case 'jokeRules':return title('Как оценивать реплики','Выбери одну оценку на телефоне. Свою реплику оценивают только другие гости.',humorTitle+' · Раунд '+(s.round+1)+' из 3')+timed(s)+
+      list([2,1,0],score=>'<div class="card punch"><strong>'+jokeRatings[score]+'</strong> — '+['0 баллов','1 балл','2 балла'][score]+'</div>')+
+      note('Побеждает реплика с наибольшей суммой баллов.');
     case 'writing':return title(s.jokeTitle,s.prompt,humorTitle+' · Раунд '+(s.round+1)+' из 3')+timed(s,'Написали')+(guest&&!s.submitted?form('write','<label>Ваша фраза<input name="text" maxlength="100" required></label>'+submit('Отправить')):(guest?note('Фраза принята.'):''));
     case 'jokeReading': case 'jokeVoting': case 'jokeArchive':return showJoke(s);
     case 'jokeResult': {
       const outcome=s.teamPoint!==null?'Команда «'+labels[s.teamPoint]+'» получает +1 очко.':
         s.winners.length>1?'Ничья. Командное очко не начислено.':'Командное очко не начислено.';
       return title('Итоги раунда',outcome,humorTitle+' · Раунд '+(s.round+1)+' из 3')+timed(s)+
-        (s.winners.length?list(s.winners,e=>'<div class="card"><p class="punch">'+esc(e.text)+'</p><p>'+esc(e.name)+' · '+e.count+' гол.</p></div>'):note('Ни одна реплика не набрала голосов.'))+humorTeamScore(s);
+        (s.winners.length?list(s.winners,e=>'<div class="card"><p class="punch">'+esc(e.text)+'</p><p>'+esc(e.name)+' · '+e.count+' б.</p></div>'):note('Ни одна реплика не набрала баллов.'))+humorTeamScore(s);
     }
     case 'humorResult':return title('Итоги «Смехлыста»')+humorScore(s);
     case 'finalBoard':return title('Пора узнать, кого мы ждём')+(guest?quizScore(s):'<h2>Прогноз семьи</h2>'+teams(s)+'<h2>Квиз</h2>'+quizScore(s)+'<h2>'+actTitle+'</h2>'+ratingScore(s)+'<h2>'+humorTitle+'</h2>'+humorScore(s));
@@ -446,7 +450,7 @@ function gamePage(s){
 }
 function adminControls(s){
   if(!admin||!s.room)return '';
-  const next={lobby:'Начать голосование',stickers:'Запустить квиз',questionResult:s.hasNextQuestion?'Следующий вопрос':'Показать итоги квиза',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
+  const next={lobby:'Начать голосование',stickers:'Запустить квиз',questionResult:s.hasNextQuestion?'Следующий вопрос':'Показать итоги квиза',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',jokeRules:'Начать раунд',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
   return '<div class="actions">'+(next&&!s.paused&&!(s.phase==='lobby'&&!s.joined)?button(next,'next',undefined,true):'')+
     (s.paused?button('Продолжить','resume'):s.deadline&&!['questionCountdown','revealCountdown','jokeArchive'].includes(s.phase)?button('Пауза','pause'):'')+
     (s.phase==='awaitReveal'?labels.map((x,i)=>button('Показать: '+x,'reveal',i,true)).join(''):'')+
