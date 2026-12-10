@@ -394,7 +394,13 @@ function gamePage(s){
     case 'question': case 'questionCountdown': case 'questionResult': {
       const result=s.phase==='questionResult', countdown=s.phase==='questionCountdown';
       const prompt=countdown?'Все ответили. Скоро покажем результаты.':s.block==='science'&&!result?'Что имел в виду малыш?':'';
-      return title(s.title,prompt,quizBlocks[s.block]+' · '+(s.index+1)+' из '+s.total)+timed(s,'Ответили')+
+      const questionLabel=quizBlocks[s.block]+' · '+(s.index+1)+' из '+s.total;
+      if(tv&&!result){
+        const voters=s.voters??[];
+        return title('Голосование',prompt,questionLabel)+timed(s,'Ответили')+
+          (voters.length?list(voters,name=>'<div class="card guest-card"><strong>'+esc(name)+'</strong></div>','two'):note('Ждём ответов.'));
+      }
+      return title(s.title,prompt,questionLabel)+timed(s,'Ответили')+
         (!result&&!countdown&&guest&&!s.submitted?list(s.options,(x,i)=>button(x,'answer',i)):'')+
         (!result&&!countdown&&guest&&s.submitted?note('Ответ принят. Найдите счётчик на ТВ.'):'')+
         (!result&&!guest?list(s.options,x=>'<div class="answer">'+esc(x)+'</div>'):'')+
@@ -440,7 +446,7 @@ function gamePage(s){
 }
 function adminControls(s){
   if(!admin||!s.room)return '';
-  const next={lobby:'Начать голосование',stickers:'Запустить квиз',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
+  const next={lobby:'Начать голосование',stickers:'Запустить квиз',questionResult:s.hasNextQuestion?'Следующий вопрос':'Показать итоги квиза',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
   return '<div class="actions">'+(next&&!s.paused&&!(s.phase==='lobby'&&!s.joined)?button(next,'next',undefined,true):'')+
     (s.paused?button('Продолжить','resume'):s.deadline&&!['questionCountdown','revealCountdown','jokeArchive'].includes(s.phase)?button('Пауза','pause'):'')+
     (s.phase==='awaitReveal'?labels.map((x,i)=>button('Показать: '+x,'reveal',i,true)).join(''):'')+
