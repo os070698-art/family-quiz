@@ -1,17 +1,39 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Кого мы ждём?</title><style>
-:root{font:18px system-ui,sans-serif;color:#24234b;background:#fff6e7;--paper:#fffdf6;--line:#e9dccd;--rose:#f5c1d3;--blue:#c8e6fa}
+<meta name="referrer" content="no-referrer"><title>Кого мы ждём?</title><style>:root{font:18px system-ui,sans-serif;color:#24234b;background:#fff6e7;--paper:#fffdf6;--line:#e9dccd;--rose:#f5c1d3;--blue:#c8e6fa}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 0% 12%,#f6bdd2b3,transparent 38%),radial-gradient(ellipse at 100% 19%,#b8dcf3d9,transparent 39%),radial-gradient(ellipse at 6% 100%,#afd8fac4,transparent 42%),radial-gradient(ellipse at 100% 100%,#f9c6d2b8,transparent 37%),#fff5df}
 .decor{position:fixed;inset:0;pointer-events:none;overflow:hidden}.decor i{position:absolute;width:clamp(58px,10vw,155px);aspect-ratio:.82;border-radius:48% 52% 51% 49%/44% 44% 56% 56%;background:radial-gradient(ellipse at 32% 22%,#fffc,transparent 45%),radial-gradient(ellipse at 76% 64%,var(--dark),transparent 71%),var(--light);box-shadow:inset 0 0 5px var(--dark);opacity:.68;transform:rotate(-10deg)}.decor i::after{content:'';position:absolute;left:48%;top:98%;height:67%;width:22%;border-left:1px solid var(--dark);border-radius:54%;transform:rotate(8deg)}.decor i:nth-child(3n+1){--light:#f8b6cc;--dark:#d67f9b}.decor i:nth-child(3n+2){--light:#bae4fa;--dark:#75afd4}.decor i:nth-child(3n){--light:#ffe597;--dark:#d5ad62}.decor i:nth-child(1){left:-4%;top:7%}.decor i:nth-child(2){left:-3%;top:41%}.decor i:nth-child(3){left:-4%;top:75%}.decor i:nth-child(4){right:-4%;top:38%}.decor i:nth-child(5){right:-3%;top:-8%}.decor i:nth-child(6){right:-4%;top:73%}
 .frame{position:relative;max-width:1320px;margin:auto;padding:clamp(14px,4vh,42px) clamp(12px,4.8vw,65px)}header{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:720;margin:0 4px 12px}header a,a{color:inherit}.panel,dialog{background:var(--paper);border:1px solid var(--line);border-radius:clamp(18px,3vw,38px);padding:clamp(17px,3.5vw,44px);box-shadow:0 12px 46px #8d545324}h1,h2,p{margin:0 0 .55em}h1,h2{line-height:1.1}h1{font-family:ui-rounded,system-ui,sans-serif;font-size:clamp(27px,6.1vmin,74px);font-weight:850;letter-spacing:-.035em}h2{font-size:clamp(20px,3.6vmin,40px)}p{line-height:1.45}.lead{font-size:clamp(16px,3vmin,34px);font-weight:650}.eyebrow{color:#5c5b77;font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.actions,.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.button,button{display:inline-grid;place-items:center;background:#fffdf8;color:#24234b;border:1px solid #d7cabc;border-radius:13px;min-height:44px;padding:10px 15px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.primary{background:#27254e;color:#fff}.danger{color:#a23c35}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #426d83;outline-offset:2px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards{display:grid;gap:8px}.card,.answer{border:1px solid var(--line);background:#fffdfa;border-radius:15px;padding:10px 14px;overflow-wrap:anywhere}.card h2{margin-bottom:4px}.blue{background:#e1f1fb}.pink{background:#f9e4ed}.correct{background:#e0eed8}.answer{position:relative;isolation:isolate;display:flex;justify-content:space-between;gap:8px;font-size:clamp(16px,3vmin,33px);font-weight:650;overflow:hidden}.answer::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--share,0%);background:#eed9f3;z-index:-1}.answer.correct::before{background:#c6e4ba}.count{font-variant-numeric:tabular-nums}.meter{display:inline-flex;align-items:center;gap:.35em;font-size:clamp(18px,3.4vmin,36px);font-weight:800}.glass{display:inline-block;animation:glass 2s ease-in-out infinite;transform-origin:center}@keyframes glass{0%,68%{transform:rotate(0)}92%,100%{transform:rotate(180deg)}}.paused .glass{animation-play-state:paused}.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.58fr);gap:18px;align-items:center}.guest-grid{display:grid;gap:6px;align-content:center}.guest-grid[data-pair=true]{grid-template-columns:repeat(2,minmax(0,1fr))}.guest-card{padding:6px 11px;min-width:0;overflow-wrap:anywhere}.guest-card strong,.guest-card small{display:block;line-height:1.13}.guest-card strong{font-size:clamp(16px,3.1vmin,36px)}.guest-card small{font-size:clamp(13px,2.1vmin,24px);color:#525171;margin-top:2px}.qr{display:block;text-align:center;margin:auto;width:min(100%,clamp(165px,40vh,370px));padding:8px;background:white;border-radius:19px;text-decoration:none;font-weight:750}.qr svg{width:100%;height:auto;display:block}.single{max-width:600px;margin:auto}.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:650}.form input,.form select,.form textarea{background:#fff;border:1px solid #bcb0a3;border-radius:10px;font:inherit;padding:9px;color:inherit;width:100%}.form textarea{min-height:86px;resize:vertical}.form details{margin-bottom:10px}.form summary{cursor:pointer}.ratings{display:grid;gap:8px}.punch{font-size:clamp(16px,2.8vmin,31px);font-weight:650}.score{font-size:clamp(25px,6vmin,62px);font-weight:850}.countdown{font-size:clamp(82px,22vmin,240px);font-weight:850}.reveal{text-align:center;padding-block:12vh}.notes{font-size:.86rem;color:#56556e}#error{color:#9a342b;margin:8px 4px 0;font-weight:650}#error:empty{display:none}dialog{max-width:min(500px,calc(100vw - 30px));color:inherit}dialog::backdrop{background:#25243e73}@media(max-width:575px){.lobby{grid-template-columns:1fr}.qr{grid-row:1;width:min(62vw,230px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 .celebration{border-radius:22px;background:radial-gradient(circle at 50% 55%,#fffefd,transparent 75%),var(--blue);animation:open-result .8s cubic-bezier(.19,1,.22,1) both}.celebration.pink{background:radial-gradient(circle at 50% 55%,#fffefd,transparent 75%),var(--rose)}@keyframes open-result{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+#quiz-editor{width:min(820px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);padding:0;overflow:hidden}
+#quiz-editor form{display:flex;flex-direction:column;max-height:calc(100dvh - 34px)}
+.quiz-editor-heading,[data-editor-body],.quiz-editor-footer{padding-inline:clamp(14px,3vw,28px)}
+.quiz-editor-heading{padding-top:clamp(14px,3vw,24px);border-bottom:1px solid var(--line)}
+[data-editor-body]{overflow:auto;overscroll-behavior:contain;padding-bottom:12px}
+#quiz-editor::backdrop{background:#25243e65}
+.quiz-tabs{margin-bottom:14px}.quiz-tabs [aria-pressed=true]{background:#27254e;color:#fff}
+#quiz-editor fieldset{margin:0;min-width:0}#quiz-editor legend{font-weight:770;padding:0 6px}
+#quiz-editor textarea{min-height:56px}.quiz-options{display:grid;gap:8px}.quiz-option{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}.quiz-option button{min-height:43px;padding-inline:9px}
+.quiz-editor-footer{background:var(--paper);padding-block:8px 12px;border-top:1px solid var(--line)}.quiz-editor-footer .actions{margin-top:3px}[data-editor-error]{color:#a23c35;margin:0}[data-editor-error]:empty,[data-editor-status]:empty{display:none}
+
+.act-rules{display:grid;gap:.55em;padding-inline-start:1.35em;font-size:clamp(16px,2.4vmin,29px);line-height:1.5}
+.joke-featured{margin:12px 0;padding:clamp(15px,3vw,34px);border:1px solid var(--line);border-radius:24px;background:#f8e9f2;font-size:clamp(24px,5vmin,62px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.joke-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px;margin-top:12px}
+.joke-mini{font-size:clamp(13px,1.8vmin,20px);padding:7px 10px;background:#f8e9f2}
+.joke-mini-new{animation:joke-to-mini .65s cubic-bezier(.2,.7,.25,1) both;z-index:1}
+@keyframes joke-to-mini{from{opacity:.55;transform:translateY(-28px) scale(1.25)}to{opacity:1;transform:none}}
 </style></head>
 <body><div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="frame"><header><a href="./">✿ Кого мы ждём?</a><span id="role"></span></header>
 <main id="game"></main><p id="error" role="alert"></p></div>
 <dialog id="close-room"><form method="dialog"><h2>Закрыть комнату?</h2><p>Гости больше не смогут войти по этому QR-коду.</p><div class="actions"><button value="cancel" autofocus>Отмена</button><button value="close">Закрыть комнату</button></div></form></dialog>
-<script>
-// Leave blank for node server.mjs. Fill both before publishing the separate v2 site.
+<dialog id="quiz-editor" aria-labelledby="quiz-editor-title"><form>
+<div class="quiz-editor-heading"><h2 id="quiz-editor-title">Конструктор вопросов</h2><p class="notes">Сохранённые вопросы будут доступны в новых комнатах в этом браузере.</p></div>
+<div data-editor-body></div><div class="quiz-editor-footer"><p data-editor-error role="alert"></p><p data-editor-status class="notes" role="status"></p><div class="actions">
+<button type="button" data-export-quiz>Скачать вопросы</button><button type="button" data-import-quiz>Загрузить из файла</button><input type="file" accept=".json,application/json" data-quiz-file hidden>
+<button type="submit" class="primary">Сохранить вопросы</button><button type="button" data-editor-cancel>Отмена</button></div></div>
+</form></dialog>
+<script type="module">
 const config={supabaseUrl:'https://qehzhjnupeekwahtlduc.supabase.co',publishableKey:'sb_publishable_ZTrSMK8RCSHb9Ixfl59Cpg_DRGARnab'};
 
 
@@ -32,6 +54,7 @@ function link(kind,value=''){
 async function request(path,data,token){
   const response=await fetch((cloud?config.supabaseUrl:'')+path,{method:'POST',signal:AbortSignal.timeout(8000),
     headers:{'Content-Type':'application/json',...(cloud?{apikey:config.publishableKey}:{}),...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});
+  if(!cloud&&path==='/api/room'&&response.status===401&&session?.token===token)logout();
   const result=await response.json();
   if(!response.ok)throw Error(result.error_description||result.msg||result.error||result.message||'Нет связи.');
   return result;
@@ -162,9 +185,11 @@ function reedSolomon(block) {
 
 
 
+
 const game=document.querySelector('#game'), error=document.querySelector('#error'), badge=document.querySelector('#role');
 const dialog=document.querySelector('#close-room');
 const labels=['Мальчик','Девочка'], colors=['blue','pink'];
+const actTitle='Объясни трёхлетке', humorTitle='Смехлыст';
 let state,html='',shownStep,offset=0,qrCache,busy=false,polling=false,epoch=0;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(title,command,value,primary=false)=>'<button type="button" class="'+(primary?'primary':'')+'" data-command="'+command+'"'+(value===undefined?'':' data-value="'+value+'"')+'>'+esc(title)+'</button>';
@@ -179,16 +204,140 @@ badge.textContent={admin:'Администратор',tv:'Экран ТВ',guest
 const timer=(s)=>s.deadline||s.paused?'<span class="meter '+(s.paused?'paused':'')+'"><span class="glass" aria-hidden="true">⌛</span><span data-timer></span></span>':'';
 const count=(s,verb='Ответили')=>'<span>'+verb+' '+(s.received||0)+' из '+s.eligible+'</span>';
 const timed=(s,verb)=>'<div class="meta">'+timer(s)+(verb?count(s,verb):'')+'</div>';
-function setup(s){
-  return '<details class="form"><summary>Заполнить «Мама или папа?»</summary>'+note('Оставьте ответ пустым, если хотите провести вопрос как опрос.')+form('family',
-    s.family.map((q,i)=>'<div class="card"><label>'+esc(q.title)+'<select name="correct'+i+'"><option value="">Опрос</option><option value="0"'+(q.correct===0?' selected':'')+'>Мама</option><option value="1"'+(q.correct===1?' selected':'')+'>Папа</option></select></label>'
-      +'<label>История для ТВ<input name="note'+i+'" maxlength="140" value="'+esc(q.note)+'"></label></div>').join('')+submit('Сохранить ответы'))+'</details>';
+const editor=document.querySelector('#quiz-editor');
+const quizBlocks={family:'Олег или Алёна?',science:'Перевод с детского'};
+const savedQuizKey='family-quiz-v2:admin:quiz';
+const quizFile=editor.querySelector('[data-quiz-file]');
+const editorError=editor.querySelector('[data-editor-error]');
+const editorStatus=editor.querySelector('[data-editor-status]');
+const quizStorage=()=> (window.rehearsalCall ? window.parent : window).localStorage;
+function savedQuiz(){
+  try{return JSON.parse(quizStorage().getItem(savedQuizKey));}
+  catch{return null;}
 }
+let draft, editorBlock, editorBase, editorRoom, savedMessage='';
+quizFile.addEventListener('change',async()=>{
+  const [file]=quizFile.files;
+  quizFile.value='';
+  if(!file||busy)return;
+  const target=draft;
+  editorError.textContent='';
+  editorStatus.textContent='';
+  try{
+    if(file.size>300_000)throw Error('Файл вопросов слишком большой.');
+    let data;
+    try{data=JSON.parse(await file.text());}
+    catch{throw Error('Не удалось прочитать файл JSON. Выберите файл, скачанный из конструктора.');}
+    if(!editor.open||draft!==target||busy)return;
+    const valid=data?.format==='family-quiz-v2'&&data?.version===1&&Object.keys(quizBlocks).every(key=>
+      Array.isArray(data.quiz?.[key])&&data.quiz[key].length<=20&&data.quiz[key].every(q=>
+        typeof q?.title==='string'&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&
+        q.options.every(option=>typeof option==='string')&&(q.correct===null||Number.isInteger(q.correct))&&
+        typeof q.note==='string'&&(q.source===undefined||typeof q.source==='string')));
+    if(!valid)throw Error('Этот файл не подходит. Выберите JSON, скачанный из конструктора.');
+    draft=data.quiz;
+    renderEditor();
+    editorStatus.textContent='Вопросы загружены. Нажмите «Сохранить вопросы», чтобы применить их.';
+  }catch(e){if(editor.open&&draft===target)editorError.textContent=e.message;}
+});
+function openEditor(){
+  draft=structuredClone(state.quiz);
+  editorBase=JSON.stringify(state.quiz);
+  editorRoom=state.room;
+  editorBlock='family';
+  renderEditor();
+  editor.showModal();
+}
+function renderEditor(){
+  const questions=draft[editorBlock];
+  const allowPoll=editorBlock==='family';
+  editor.querySelector('[data-editor-body]').innerHTML=
+    '<div class="actions quiz-tabs">'+Object.entries(quizBlocks).map(([key,label])=>
+      '<button type="button" data-block="'+key+'" aria-pressed="'+(key===editorBlock)+'">'+label+' · '+draft[key].length+'</button>').join('')+'</div>'+
+    (allowPoll?note('Семейный блок без очков. Можно указать ответ или оставить вопрос опросом.'):note('Введите детское слово, варианты значения и отметьте правильный. За верный ответ — 1 балл.'))+
+    (questions.length?'':note('Здесь пока нет вопросов. Пустой блок будет пропущен.'))+
+    list(questions,(q,i)=>'<fieldset class="card form" data-question="'+i+'"><legend>Вопрос '+(i+1)+'</legend>'+
+      '<label>Текст вопроса<textarea data-field="title" maxlength="240" rows="2">'+esc(q.title)+'</textarea></label>'+
+      '<div class="quiz-options">'+q.options.map((option,j)=>'<div class="quiz-option">'+
+        '<label>Вариант '+(j+1)+'<input data-option="'+j+'" maxlength="100" value="'+esc(option)+'"></label>'+
+        '<button type="button" data-remove-option="'+j+'" aria-label="Удалить вариант '+(j+1)+'"'+(q.options.length<=2?' disabled':'')+'>Удалить</button></div>').join('')+'</div>'+
+      '<div class="actions"><button type="button" data-add-option'+(q.options.length>=6?' disabled':'')+'>Добавить вариант</button></div>'+
+      '<label>Правильный ответ<select data-field="correct"><option value="">'+(allowPoll?'Опрос без правильного ответа':'Выберите вариант')+'</option>'+
+      q.options.map((x,j)=>'<option value="'+j+'"'+(q.correct===j?' selected':'')+'>'+esc(x||'Вариант '+(j+1))+'</option>').join('')+'</select></label>'+
+      '<label>Пояснение после ответа<textarea data-field="note" maxlength="240" rows="2">'+esc(q.note)+'</textarea></label>'+
+      (allowPoll?'':'<label>Источник (по желанию)<input data-field="source" maxlength="400" value="'+esc(q.source)+'"></label>')+
+      '<button type="button" class="danger" data-remove-question>Удалить вопрос '+(i+1)+'</button></fieldset>')+
+    '<div class="actions"><button type="button" data-add-question'+(questions.length>=20?' disabled':'')+'>Добавить вопрос</button></div>';
+}
+editor.addEventListener('input',event=>{
+  const field=event.target,group=field.closest('[data-question]');
+  if(!group)return;
+  const item=draft[editorBlock][Number(group.dataset.question)];
+  if(field.dataset.option!==undefined){
+    const i=Number(field.dataset.option);
+    item.options[i]=field.value;
+    group.querySelector('[data-field=correct]').options[i+1].textContent=field.value||'Вариант '+(i+1);
+  }else if(field.dataset.field==='correct')item.correct=field.value===''?null:Number(field.value);
+  else if(field.dataset.field)item[field.dataset.field]=field.value;
+});
+editor.addEventListener('click',event=>{
+  const el=event.target.closest('button');
+  if(!el)return;
+  if(busy)return;
+  if(el.hasAttribute('data-editor-cancel')){editor.close();return;}
+  if(el.hasAttribute('data-import-quiz')){quizFile.click();return;}
+  if(el.hasAttribute('data-export-quiz')){
+    const link=document.createElement('a');
+    link.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({format:'family-quiz-v2',version:1,quiz:draft},null,2));
+    link.download='family-quiz-questions.json';
+    link.click();
+    return;
+  }
+  if(el.dataset.block){editorBlock=el.dataset.block;renderEditor();return;}
+  const questions=draft[editorBlock];
+  const group=el.closest('[data-question]'), index=Number(group?.dataset.question), item=questions[index];
+  if(el.hasAttribute('data-add-question'))questions.push({title:'',options:editorBlock==='family'?['Алёна','Олег']:['','',''],correct:null,note:''});
+  else if(el.hasAttribute('data-remove-question'))questions.splice(index,1);
+  else if(el.hasAttribute('data-add-option'))item.options.push('');
+  else if(el.dataset.removeOption!==undefined){
+    const j=Number(el.dataset.removeOption);
+    item.options.splice(j,1);
+    if(item.correct===j)item.correct=null;
+    else if(item.correct!==null&&item.correct>j)item.correct--;
+  }else return;
+  renderEditor();
+  if(el.hasAttribute('data-add-question'))editor.querySelector('[data-question]:last-of-type [data-field=title]')?.focus();
+});
+editor.querySelector('form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const notice=editor.querySelector('[data-editor-error]'), saveButton=editor.querySelector('[type=submit]');
+  const cancelButton=editor.querySelector('[data-editor-cancel]');
+  if(busy)return;
+  notice.textContent='';
+  run(async()=>{
+    saveButton.disabled=cancelButton.disabled=true;
+    try{
+      const next=await call('quiz',{quiz:draft,base:editorBase,room:editorRoom,step:state?.step});
+      if(!next.quiz||next.room!==editorRoom)throw Error('Комната уже изменилась. Откройте конструктор заново.');
+      try{
+        quizStorage().setItem(savedQuizKey,JSON.stringify(next.quiz));
+        savedMessage='Вопросы сохранены в этом браузере.';
+      }catch{
+        savedMessage='Вопросы сохранены в комнате. Браузер заблокировал локальное сохранение.';
+      }
+      editor.close();
+      set(next);
+    }catch(e){notice.textContent=e.message;}
+    finally{saveButton.disabled=cancelButton.disabled=false;}
+  });
+});
+editor.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+editor.addEventListener('close',()=>{editorError.textContent=editorStatus.textContent='';});
 function lobby(s){
   if(guest)return s.joinedSelf?title('Вы в игре, '+s.name+'!','Посмотрите на ТВ. Скоро начнём.'):title('Вход в игру')+form('join','<label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="30"></label><label>Кем приходитесь малышу? <small>По желанию</small><input name="relationship" maxlength="24"></label>'+submit('Присоединиться'));
   const people='<div class="guest-grid" data-pair="'+(s.guests.length>=5)+'">'+s.guests.map(g=>'<div class="card guest-card"><strong>'+esc(g.name)+'</strong>'+(g.relationship?'<small>'+esc(g.relationship)+'</small>':'')+'</div>').join('')+'</div>';
   const locations=window.rehearsalCall?'':anchor('Открыть ТВ',link('t',s.screen))+anchor('Открыть вход гостя',link('g',s.invite));
-  if(admin)return title('Сбор гостей','Гостей в комнате: '+s.joined)+people+'<div class="actions">'+locations+'</div>'+setup(s);
+  if(admin)return title('Сбор гостей','Гостей в комнате: '+s.joined)+people+'<div class="actions">'+locations+'</div><div class="actions">'+button('Конструктор вопросов','openQuiz')+(savedMessage?note(savedMessage):'')+'</div>';
   const target=link('g',s.invite);
   if(!window.rehearsalCall&&qrCache?.target!==target)qrCache={target,svg:qrSvg(target)};
   return title('Кого мы ждём?',s.joined?'Гостей в комнате: '+s.joined:'Ждём гостей')+'<div class="lobby">'+(s.joined?people:note('Имена появятся после входа.'))
@@ -198,6 +347,7 @@ function teams(s){
   return list(labels,(x,i)=>'<div class="card '+colors[i]+'"><h2>'+x+'</h2><div class="score">'+s.teamSizes[i]+'</div></div>','two');
 }
 function quizScore(s){
+  if(!s.quizTotal)return note('Блок на очки пропущен.');
   if(guest)return '<p class="score">'+s.personal+' из '+s.quizTotal+'</p><p>Ваш личный результат</p>';
   const [a,b]=s.scores;
   const d=a.points*b.max-b.points*a.max;
@@ -205,43 +355,83 @@ function quizScore(s){
     '<p class="lead">'+(a.max&&b.max?d===0?'Ничья':'Победила команда «'+labels[d>0?0:1]+'»':'Личный зачёт')+'</p>'+
     (s.quizWinners.length?note('Лучший личный результат: '+s.quizWinners.join(', ')):'');
 }
+function ratingCard(r){
+  const score=r.votes?(r.count/r.votes).toFixed(1).replace('.',',')+' ★':'—';
+  return '<div class="card '+colors[r.team]+'"><h2>'+esc(r.name)+'</h2><p class="score">'+score+'</p><p>Оценок: '+r.votes+'</p></div>';
+}
 function ratingScore(s){
-  if(!s.ratings.length)return note('Для этой номинации не хватило участников или оценок.');
-  const best=Math.max(...s.ratings.map(r=>r.count));
-  return list(s.ratings,r=>'<div class="card '+colors[r.team]+'"><h2>'+esc(r.name)+'</h2><p class="score">'+(r.count/r.votes).toFixed(1).replace('.',',')+' ★</p><p>Оценок: '+r.votes+'</p></div>','two')+
-    '<p class="lead">Звезда ночной смены: '+esc(s.ratings.filter(r=>r.count===best).map(r=>r.name).join(', '))+'</p>';
+  const skipped=s.actSecondSkipped?note('Второй раунд пропущен. Для него нужны два новых добровольца, по одному от команды.'):'';
+  if(!s.ratings.length)return skipped+note('Зрительских оценок пока нет.');
+  return skipped+list(s.ratings,ratingCard,'two')+(s.ratings.length>1?
+    '<p class="lead">Самое убедительное объяснение: '+esc(s.ratings.filter(r=>s.ratings.every(other=>
+      r.count*other.votes>=other.count*r.votes)).map(r=>r.name).join(', '))+'</p>':'');
+}
+function humorTeamScore(s){
+  return list(labels,(name,i)=>'<div class="card '+colors[i]+'"><strong>'+name+'</strong><div class="score">'+s.humorTeams[i]+'</div></div>','two');
 }
 function humorScore(s){
-  return s.editors.length?list(s.editors,r=>'<div class="card"><strong>'+esc(r.name)+'</strong> · '+r.count+' гол.</div>'):note('В этом блоке никто не получил голосов.');
+  return humorTeamScore(s)+(s.editors.length?list(s.editors,r=>'<div class="card"><strong>'+esc(r.name)+'</strong> · '+r.count+' гол.</div>'):note('В этом блоке никто не получил голосов.'));
+}
+function showJoke(s){
+  const archive=s.phase==='jokeArchive', vote=s.phase==='jokeVoting';
+  const heading=archive?'Голосование закрыто':vote?'Как вам реплика?':'Читаем реплику';
+  let controls='';
+  if(vote&&guest){
+    if(s.ownJoke)controls=note('Это твоя реплика. Голосуют остальные.');
+    else if(s.submitted)controls=note('Голос принят.');
+    else if(s.canVote&&!s.paused)controls='<div class="actions">'+button('Засмешило','jokeVote',1,true)+button('Пропустить','jokeVote',0)+'</div>';
+  }
+  return title(heading,'',humorTitle+' · Раунд '+(s.round+1)+' · Реплика '+(s.jokeIndex+1)+' из '+s.jokeTotal)+
+    (archive?'':note(s.prompt)+timed(s,vote?'Проголосовали':undefined))+
+    (archive?'':'<blockquote class="joke-featured">'+esc(s.currentJoke)+'</blockquote>')+controls+
+    (s.minis.length?list(s.minis,(text,i)=>'<div class="card joke-mini'+(archive&&i===s.minis.length-1?' joke-mini-new':'')+'">'+esc(text)+'</div>','joke-minis'):'');
 }
 function gamePage(s){
   switch(s.phase){
     case 'lobby':return lobby(s);
     case 'forecast':return title('Мальчик или девочка?','Как думаете?')+timed(s,'Проголосовали')+(guest?(s.submitted?note('Голос принят.'):list(labels,(x,i)=>button(x,'forecast',i),'two')):'');
     case 'stickers':return title('Шарики на плакат!',guest&&s.team!==undefined?'Ваша команда — «'+labels[s.team]+'».':'Наклейте шарик цвета своей команды.')+teams(s);
-    case 'question': case 'questionResult': {
-      const result=s.phase==='questionResult';
-      return title(s.title,'',(s.block==='family'?'Мама или папа?':'Малыши удивляют')+' · '+(s.index+1)+' из '+s.total)+timed(s,'Ответили')+
-        (!result&&guest&&!s.submitted?list(s.options,(x,i)=>button(x,'answer',i)):'')+
-        (!result&&guest&&s.submitted?note('Ответ принят. Найдите счётчик на ТВ.'):'')+
+    case 'question': case 'questionCountdown': case 'questionResult': {
+      const result=s.phase==='questionResult', countdown=s.phase==='questionCountdown';
+      const prompt=countdown?'Все ответили. Скоро покажем результаты.':s.block==='science'&&!result?'Что имел в виду малыш?':'';
+      return title(s.title,prompt,quizBlocks[s.block]+' · '+(s.index+1)+' из '+s.total)+timed(s,'Ответили')+
+        (!result&&!countdown&&guest&&!s.submitted?list(s.options,(x,i)=>button(x,'answer',i)):'')+
+        (!result&&!countdown&&guest&&s.submitted?note('Ответ принят. Найдите счётчик на ТВ.'):'')+
         (!result&&!guest?list(s.options,x=>'<div class="answer">'+esc(x)+'</div>'):'')+
         (result?list(s.options,(x,i)=>'<div class="answer '+(s.correct===i?'correct':'')+'" style="--share:'+(s.received?Math.round(100*s.distribution[i]/s.received):0)+'%"><span>'+esc(x)+'</span><span>'+s.distribution[i]+'</span></div>')+
           (s.note?'<p class="lead">'+esc(s.note)+'</p>':'')+(admin&&s.source?'<p><a href="'+esc(s.source)+'" target="_blank" rel="noopener">Источник</a></p>':''):'');
     }
     case 'quizResult':return title('Итоги квиза')+quizScore(s);
-    case 'volunteers':return title('Ночная операция','По одному добровольцу от каждой команды.')+timed(s)+list(labels,(x,i)=>'<div class="card '+colors[i]+'">'+x+' · '+esc(s.actors[i]||'Ждём добровольца')+'</div>','two')+(guest&&s.canVolunteer?button('Я выступаю','volunteer',undefined,true):'');
-    case 'actReady': case 'act':return title(s.phase==='act'?'Ваше время пошло!':'Готовится выступление',s.actors[s.activeTeam]+' · '+labels[s.activeTeam])+timed(s)+
-      (s.canAct?'<div class="card"><h2>'+esc(s.actTask[0])+'</h2><p>'+esc(s.actTask[1])+'</p></div>':note('Задание видно только выступающему.'))+
-      (s.canAct&&s.phase==='actReady'?button('Готов','ready',undefined,true):'');
-    case 'rating':return title('Насколько смешно получилось?')+timed(s,'Оценили')+(s.canRate&&!s.submitted?form('rating',s.actors.map((name,i)=>'<label>'+esc(name)+'<select name="stars'+i+'" required><option value="">Выберите оценку</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' ★</option>').join('')+'</select></label>').join('')+submit('Отдать оценки')):(guest?note(s.submitted?'Оценки приняты.':'Сегодня вас оценивают зрители.'):''));
-    case 'actResult':return title('Ночная операция','Итоги')+ratingScore(s);
-    case 'writing':return title(s.jokeTitle,s.prompt,'Срочно из детской · '+(s.round+1)+' из 3')+timed(s,'Написали')+(guest&&!s.submitted?form('write','<label>Ваша фраза<input name="text" maxlength="100" required></label>'+submit('Отправить')):(guest?note('Фраза принята.'):''));
-    case 'voting':return title('Выберите любимую шутку',s.jokeTitle,'Срочно из детской')+timed(s,'Проголосовали')+
-      (guest&&s.submitted?note('Голос принят.'):list(s.entries,e=>guest&&!e.own?button(e.text,'jokeVote',e.i):'<div class="card punch">'+esc(e.text)+(guest?' <small>Ваша фраза</small>':'')+'</div>',!guest&&s.entries.length>5?'two':'cards'));
-    case 'jokeResult':return title('Выбор семьи',s.jokeTitle)+timed(s)+
-      (s.winners.length?list(s.winners,e=>'<div class="card"><p class="punch">'+esc(e.text)+'</p><p>'+esc(e.name)+' · '+e.count+' гол.</p></div>'):note('В этом раунде голосов за шутки не было.'));
-    case 'humorResult':return title('Главред детской')+humorScore(s);
-    case 'finalBoard':return title('Пора узнать, кого мы ждём')+(guest?quizScore(s):'<h2>Прогноз семьи</h2>'+teams(s)+'<h2>Квиз</h2>'+quizScore(s)+'<h2>Ночная операция</h2>'+ratingScore(s)+'<h2>Главред детской</h2>'+humorScore(s));
+    case 'actRules':return title(actTitle)+
+      '<ol class="act-rules"><li>В каждом раунде по одному добровольцу от команды. Для второго раунда выбираем двух новых игроков.</li><li>Родитель получает карточку на телефон. Трёхлетка задаёт вопросы и переспрашивает.</li><li>У родителя 60 секунд на объяснение. Во втором раунде роли команд меняются.</li><li>Сразу после каждого раунда зрители оценивают объяснение от 1 до 5.</li></ol>';
+    case 'volunteers':return title(actTitle,s.activeTeam===0?'По одному добровольцу от каждой команды.':'Нужны два новых добровольца, по одному от команды.','Раунд '+(s.activeTeam+1)+' из 2')+timed(s)+
+      list(labels,(name,i)=>'<div class="card '+colors[i]+'"><small>'+name+' · '+(i===s.activeTeam?'Родитель':'Трёхлетка')+'</small><div class="punch">'+esc(s.actors[i]||'Ждём добровольца')+'</div></div>','two')+
+      (guest&&s.canVolunteer?button('Я выступаю','volunteer',undefined,true):'');
+    case 'actReady': case 'act': {
+      const ready=s.phase==='actReady';
+      const parent=s.activeTeam, child=1-parent;
+      const instruction=s.canAct?'Ты родитель. У тебя 60 секунд на объяснение.':s.isChild?'Ты трёхлетка. Задавай вопросы и переспрашивай.':ready?'Родитель читает карточку.':'Слушайте объяснение.';
+      return title(actTitle,instruction,'Раунд '+(parent+1)+' из 2')+timed(s)+
+        list([parent,child],i=>'<div class="card '+colors[i]+'"><small>'+(i===parent?'Родитель':'Трёхлетка')+'</small><div class="punch">'+esc(s.actors[i])+'</div></div>','two')+
+        (s.canAct?'<div class="card"><h2>'+esc(s.actTask[0])+'</h2><p>'+esc(s.actTask[1])+'</p></div>':'')+
+        (s.canAct&&ready?button('Начать минуту','ready',undefined,true):'');
+    }
+    case 'rating':return title('Чьё объяснение убедило?',s.actors[s.activeTeam],'Раунд '+(s.activeTeam+1)+' из 2')+timed(s,'Оценили')+
+      (s.canRate&&!s.submitted&&!s.paused?form('rating','<label>Ваша оценка<select name="stars" required><option value="">Выберите оценку</option>'+
+        [1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' ★</option>').join('')+'</select></label>'+submit('Отправить оценку')):
+        (guest?note(s.submitted?'Оценка принята.':s.canRate?'Ждём продолжения.':'Вашу пару оценивают зрители.'):''));
+    case 'actRoundResult':return title('Итог раунда','','Раунд '+(s.activeTeam+1)+' из 2')+timed(s)+ratingCard(s.roundRating);
+    case 'actResult':return title(actTitle,'Итоги')+ratingScore(s);
+    case 'writing':return title(s.jokeTitle,s.prompt,humorTitle+' · Раунд '+(s.round+1)+' из 3')+timed(s,'Написали')+(guest&&!s.submitted?form('write','<label>Ваша фраза<input name="text" maxlength="100" required></label>'+submit('Отправить')):(guest?note('Фраза принята.'):''));
+    case 'jokeReading': case 'jokeVoting': case 'jokeArchive':return showJoke(s);
+    case 'jokeResult': {
+      const outcome=s.teamPoint!==null?'Команда «'+labels[s.teamPoint]+'» получает +1 очко.':
+        s.winners.length>1?'Ничья. Командное очко не начислено.':'Командное очко не начислено.';
+      return title('Итоги раунда',outcome,humorTitle+' · Раунд '+(s.round+1)+' из 3')+timed(s)+
+        (s.winners.length?list(s.winners,e=>'<div class="card"><p class="punch">'+esc(e.text)+'</p><p>'+esc(e.name)+' · '+e.count+' гол.</p></div>'):note('Ни одна реплика не набрала голосов.'))+humorTeamScore(s);
+    }
+    case 'humorResult':return title('Итоги «Смехлыста»')+humorScore(s);
+    case 'finalBoard':return title('Пора узнать, кого мы ждём')+(guest?quizScore(s):'<h2>Прогноз семьи</h2>'+teams(s)+'<h2>Квиз</h2>'+quizScore(s)+'<h2>'+actTitle+'</h2>'+ratingScore(s)+'<h2>'+humorTitle+'</h2>'+humorScore(s));
     case 'revealCountdown':return '<div class="reveal"><h1>Готовы?</h1><div class="countdown" data-timer></div></div>';
     case 'awaitReveal':return '<div class="reveal">'+title('Пора открывать!','Приготовьте коробку или конверт.')+'</div>';
     case 'revealed':return '<div class="reveal celebration '+colors[s.outcome]+'">'+title('Это '+labels[s.outcome].toLowerCase()+'!',guest?(s.team===s.outcome?'Ваш прогноз сбылся!':'Какое счастье!'):'Время для общего фото!')+'</div>';
@@ -250,9 +440,9 @@ function gamePage(s){
 }
 function adminControls(s){
   if(!admin||!s.room)return '';
-  const next={lobby:'Начать голосование',stickers:'Запустить квиз',quizResult:'Начать «Ночную операцию»',volunteers:'Пропустить пантомиму',actReady:'Пропустить пантомиму',act:'Пропустить пантомиму',rating:'Завершить пантомиму',actResult:'Начать «Срочно из детской»',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
+  const next={lobby:'Начать голосование',stickers:'Запустить квиз',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
   return '<div class="actions">'+(next&&!s.paused&&!(s.phase==='lobby'&&!s.joined)?button(next,'next',undefined,true):'')+
-    (s.paused?button('Продолжить','resume'):s.deadline&&s.phase!=='revealCountdown'?button('Пауза','pause'):'')+
+    (s.paused?button('Продолжить','resume'):s.deadline&&!['questionCountdown','revealCountdown','jokeArchive'].includes(s.phase)?button('Пауза','pause'):'')+
     (s.phase==='awaitReveal'?labels.map((x,i)=>button('Показать: '+x,'reveal',i,true)).join(''):'')+
     button('Закрыть комнату','closeDialog')+button('Выйти','logout')+'</div>';
 }
@@ -311,12 +501,18 @@ game.addEventListener('submit',event=>{
   const f=Object.fromEntries(new FormData(event.target)), kind=event.target.dataset.form;
   if(kind==='login')run(async()=>{await login(f.email,f.password);try{set(await call('state'));}catch(e){logout();render();throw e;}});
   if(kind==='join'||kind==='write')send(kind,f);
-  if(kind==='rating')send(kind,{ratings:[Number(f.stars0),Number(f.stars1)]});
-  if(kind==='family'){event.target.closest('details').open=false;send(kind,{items:state.family.map((_,i)=>({correct:f['correct'+i]===''?null:Number(f['correct'+i]),note:f['note'+i]}))});}
+  if(kind==='rating')send(kind,{stars:Number(f.stars)});
 });
 game.addEventListener('click',event=>{
   const b=event.target.closest('[data-command]'); if(!b)return;
   const a=b.dataset.command;
+  if(a==='openQuiz'){if(!busy)openEditor();return;}
+  if(a==='create'){
+    const quiz=savedQuiz();
+    savedMessage='';
+    send('create',quiz?{quiz}:{});
+    return;
+  }
   if(a==='logout'){logout();state=null;render();return;}
   if(a==='closeDialog'){dialog.returnValue='cancel';dialog.showModal();return;}
   send(a,b.dataset.value===undefined?{}:{choice:Number(b.dataset.value)});
