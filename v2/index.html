@@ -38,8 +38,13 @@
 .photo-preview img{max-width:min(100%,180px);max-height:125px;border-radius:12px}
 .answer-photo{display:block;width:auto;max-width:100%;max-height:45dvh;margin:16px auto;object-fit:contain;border-radius:18px}
 .gift-slide{text-align:center;padding:clamp(22px,6vmin,80px) 0}
-.gift-slide h1,.gift-slide .lead{max-width:30ch;margin-inline:auto}
-.gift-slide>p:last-child{font-size:clamp(18px,3vmin,34px);margin-top:1.2em}
+.gift-slide h1{max-width:22ch;margin-inline:auto}
+.gift-slide p{max-width:37ch;margin-inline:auto;font-size:clamp(17px,2.7vmin,31px)}
+.gift-slide p:last-child{margin-top:1em}
+.gift-slide-with-photo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(16px,4vw,48px)}
+.gift-photo{display:block;width:100%;max-height:62dvh;object-fit:contain;background:#090502;border-radius:22px}
+@media(max-width:680px){.gift-slide-with-photo{grid-template-columns:minmax(0,1fr)}.gift-photo{max-height:40dvh}}
+
 </style></head>
 <body><div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="frame"><header><a href="./">✿ Кого мы ждём?</a><span id="role"></span></header>
@@ -52,6 +57,7 @@
 <button type="button" data-export-quiz>Скачать вопросы</button><button type="button" data-import-quiz>Загрузить из файла</button><input type="file" accept=".json,application/json" data-quiz-file hidden>
 <button type="submit" class="primary">Сохранить вопросы</button><button type="button" data-editor-cancel>Отмена</button></div></div>
 </form></dialog>
+<input type="file" id="gift-photo-file" accept="image/*" hidden>
 <script type="module">
 const config={supabaseUrl:'https://qehzhjnupeekwahtlduc.supabase.co',publishableKey:'sb_publishable_ZTrSMK8RCSHb9Ixfl59Cpg_DRGARnab'};
 
@@ -234,6 +240,7 @@ const editor=document.querySelector('#quiz-editor');
 const quizBlocks={family:'Олег или Алёна?',science:'Перевод с детского'};
 const savedQuizKey='family-quiz-v2:admin:quiz';
 const quizFile=editor.querySelector('[data-quiz-file]');
+const giftPhotoFile=document.querySelector('#gift-photo-file');
 const editorError=editor.querySelector('[data-editor-error]');
 const editorStatus=editor.querySelector('[data-editor-status]');
 const quizStorage=()=> (window.rehearsalCall ? window.parent : window).localStorage;
@@ -270,7 +277,7 @@ quizFile.addEventListener('change',async()=>{
 function validAnswerPhoto(value){
   return typeof value==='string'&&value.length<=96_000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value);
 }
-async function resizeAnswerPhoto(file){
+async function resizeRoomPhoto(file){
   if(file.size>25_000_000)throw Error('Фото слишком большое. Выберите файл до 25 МБ.');
   const url=URL.createObjectURL(file), image=new Image();
   try{
@@ -303,7 +310,7 @@ editor.addEventListener('change',event=>{
   editorError.textContent='';
   run(async()=>{
     try{
-      item.answerPhoto=await resizeAnswerPhoto(file);
+      item.answerPhoto=await resizeRoomPhoto(file);
       if(editor.open)renderEditor();
     }catch(error){editorError.textContent=error.message;}
   });
@@ -524,7 +531,11 @@ function gamePage(s){
         (s.winners.length?list(s.winners,e=>'<div class="card"><p class="punch">'+esc(e.text)+'</p><p>'+esc(e.name)+' · '+e.count+' б.</p></div>'):note('Ни одна реплика не набрала баллов.'))+humorTeamScore(s);
     }
     case 'humorResult':return title('Итоги «Смехлыста»')+humorScore(s);
-    case 'giftIdeas':return '<section class="gift-slide">'+title('Маленькая идея от меня','Если захотите порадовать меня к рождению, вытяните записку из коробки. В каждой — одна идея для подарка.')+'<p>Спасибо, что ждёте меня!</p></section>';
+    case 'giftIdeas':return '<section class="gift-slide'+(s.giftPhoto?' gift-slide-with-photo':'')+'">'+
+      (s.giftPhoto?'<img class="gift-photo" src="'+esc(s.giftPhoto)+'" alt="Портрет малыша">':'')+
+      '<div>'+title('До скорой встречи!','Теперь вы узнали, кто я🥺')+
+      '<p>Мама и папа положили в мешочек записки с идеями подарков к моему рождению.</p>'+
+      '<p>Если хочется, вытяните одну. Спасибо, что уже ждёте нашей встречи!</p></div></section>';
     case 'finalBoard':return title('Пора узнать, кого мы ждём')+(guest?quizScore(s):'<h2>Прогноз семьи</h2>'+teams(s)+'<h2>Квиз</h2>'+quizScore(s)+'<h2>'+actTitle+'</h2>'+ratingScore(s)+'<h2>'+humorTitle+'</h2>'+humorScore(s));
     case 'revealCountdown':return '<div class="reveal"><h1>Готовы?</h1><div class="countdown" data-timer></div></div>';
     case 'awaitReveal':return '<div class="reveal">'+title('Пора открывать!','Приготовьте коробку или конверт.')+'</div>';
@@ -538,10 +549,11 @@ function gamePage(s){
 }
 function adminControls(s){
   if(!admin||!s.room)return '';
-  const next={lobby:'Начать голосование',stickers:'Запустить квиз',questionResult:s.hasNextQuestion?'Следующий вопрос':'Показать итоги квиза',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',jokeRules:'Начать раунд',humorResult:'Показать слайд о подарках',giftIdeas:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
+  const next={lobby:'Начать голосование',stickers:'Запустить квиз',questionResult:s.hasNextQuestion?'Следующий вопрос':'Показать итоги квиза',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',jokeRules:'Начать раунд',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт',revealed:'Показать слайд о подарках'}[s.phase];
   return '<div class="actions">'+(next&&!s.paused&&!(s.phase==='lobby'&&!s.joined)?button(next,'next',undefined,true):'')+
     (s.paused?button('Продолжить','resume'):s.deadline&&!['questionCountdown','revealCountdown','jokeArchive'].includes(s.phase)?button('Пауза','pause'):'')+
     (s.phase==='awaitReveal'?labels.map((x,i)=>button('Показать: '+x,'reveal',i,true)).join(''):'')+
+    (s.phase==='lobby'||s.phase==='revealed'?button(s.giftPhotoReady?'Заменить фото слайда':'Добавить фото слайда','giftPhotoPicker'):'')+
     button('Закрыть комнату','closeDialog')+button('Выйти','logout')+'</div>';
 }
 function render(){
@@ -581,14 +593,16 @@ function renderClock(){
   }
 }
 function set(next){
-  if(next.phase==='questionResult'&&state?.phase===next.phase&&state.step===next.step&&state.answerPhoto&&!next.answerPhoto)
-    next.answerPhoto=state.answerPhoto;
+  if(state?.phase===next.phase&&state.step===next.step&&state.room===next.room){
+    if(next.phase==='questionResult'&&state.answerPhoto&&!next.answerPhoto)next.answerPhoto=state.answerPhoto;
+    if(next.phase==='giftIdeas'&&state.giftPhoto&&!next.giftPhoto)next.giftPhoto=state.giftPhoto;
+  }
   state=next;offset=next.now-Date.now();render();
 }
 async function poll(){
   if(busy||polling||mode==='home'||(admin&&!signedIn())||(!admin&&state?.phase==='closed'))return;
   polling=true;const version=epoch;
-  try{const next=await call('state',{brief:true,knownPhoto:state?.answerPhoto?state.step:null});if(version===epoch&&!busy){set(next);if(error.dataset.connection==='yes')error.textContent='';}}
+  try{const next=await call('state',{brief:true,knownPhoto:state?.answerPhoto||state?.giftPhoto?state.step:null});if(version===epoch&&!busy){set(next);if(error.dataset.connection==='yes')error.textContent='';}}
   catch(e){if(version===epoch&&!busy){if(!signedIn()&&admin)render();if(!state){error.dataset.connection='yes';error.textContent=e.message;}}}
   finally{polling=false;}
 }
@@ -600,6 +614,15 @@ async function run(work){
   finally{busy=false;}
 }
 function send(command,data={}){return run(async()=>set(await call(command,{step:state?.step,room:state?.room,...data})));}
+giftPhotoFile.addEventListener('change',()=>{
+  const [file]=giftPhotoFile.files;
+  giftPhotoFile.value='';
+  if(!file||!admin)return;
+  run(async()=>{
+    const photo=await resizeRoomPhoto(file);
+    set(await call('setGiftPhoto',{photo,step:state?.step,room:state?.room}));
+  });
+});
 game.addEventListener('submit',event=>{
   event.preventDefault();
   const f=Object.fromEntries(new FormData(event.target)), kind=event.target.dataset.form;
@@ -610,6 +633,7 @@ game.addEventListener('submit',event=>{
 game.addEventListener('click',event=>{
   const b=event.target.closest('[data-command]'); if(!b)return;
   const a=b.dataset.command;
+  if(a==='giftPhotoPicker'){if(!busy)giftPhotoFile.click();return;}
   if(a==='openQuiz'){if(!busy)openEditor();return;}
   if(a==='create'){
     const quiz=savedQuiz();
