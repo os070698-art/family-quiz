@@ -33,6 +33,13 @@
 
 .guest-card-admin{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .guest-card-admin button{font-size:.82rem;padding:5px 9px}
+
+.photo-preview{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo-preview img{max-width:min(100%,180px);max-height:125px;border-radius:12px}
+.answer-photo{display:block;width:auto;max-width:100%;max-height:45dvh;margin:16px auto;object-fit:contain;border-radius:18px}
+.gift-slide{text-align:center;padding:clamp(22px,6vmin,80px) 0}
+.gift-slide h1,.gift-slide .lead{max-width:30ch;margin-inline:auto}
+.gift-slide>p:last-child{font-size:clamp(18px,3vmin,34px);margin-top:1.2em}
 </style></head>
 <body><div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="frame"><header><a href="./">✿ Кого мы ждём?</a><span id="role"></span></header>
@@ -243,7 +250,7 @@ quizFile.addEventListener('change',async()=>{
   editorError.textContent='';
   editorStatus.textContent='';
   try{
-    if(file.size>300_000)throw Error('Файл вопросов слишком большой.');
+    if(file.size>2_500_000)throw Error('Файл вопросов слишком большой.');
     let data;
     try{data=JSON.parse(await file.text());}
     catch{throw Error('Не удалось прочитать файл JSON. Выберите файл, скачанный из конструктора.');}
@@ -252,20 +259,67 @@ quizFile.addEventListener('change',async()=>{
       Array.isArray(data.quiz?.[key])&&data.quiz[key].length<=20&&data.quiz[key].every(q=>
         typeof q?.title==='string'&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&
         q.options.every(option=>typeof option==='string')&&(q.correct===null||Number.isInteger(q.correct))&&
-        typeof q.note==='string'&&(q.source===undefined||typeof q.source==='string')));
+        typeof q.note==='string'&&(q.source===undefined||typeof q.source==='string')&&
+        (q.answerPhoto===undefined||(key==='family'&&Number.isInteger(q.correct)&&validAnswerPhoto(q.answerPhoto)))));
     if(!valid)throw Error('Этот файл не подходит. Выберите JSON, скачанный из конструктора.');
     draft=data.quiz;
     renderEditor();
     editorStatus.textContent='Вопросы загружены. Нажмите «Сохранить вопросы», чтобы применить их.';
   }catch(e){if(editor.open&&draft===target)editorError.textContent=e.message;}
 });
+function validAnswerPhoto(value){
+  return typeof value==='string'&&value.length<=96_000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
+async function resizeAnswerPhoto(file){
+  if(file.size>25_000_000)throw Error('Фото слишком большое. Выберите файл до 25 МБ.');
+  const url=URL.createObjectURL(file), image=new Image();
+  try{
+    image.src=url;
+    try{await image.decode();}
+    catch{throw Error('Не удалось открыть фото. Попробуйте JPEG, PNG или WebP.');}
+    const canvas=document.createElement('canvas'), context=canvas.getContext('2d');
+    for(const max of [960,720,540,400]){
+      const scale=Math.min(1,max/Math.max(image.naturalWidth,image.naturalHeight));
+      canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+      context.fillStyle='#fff';
+      context.fillRect(0,0,canvas.width,canvas.height);
+      context.drawImage(image,0,0,canvas.width,canvas.height);
+      for(const quality of [.84,.68,.5]){
+        const photo=canvas.toDataURL('image/jpeg',quality);
+        if(validAnswerPhoto(photo))return photo;
+      }
+    }
+    throw Error('Не удалось подготовить фото.');
+  }finally{URL.revokeObjectURL(url);}
+}
+editor.addEventListener('change',event=>{
+  const field=event.target;
+  if(!field.matches('[data-answer-photo]')||busy||editorBlock!=='family')return;
+  const [file]=field.files;
+  field.value='';
+  if(!file)return;
+  const item=draft.family[Number(field.closest('[data-question]').dataset.question)];
+  editorError.textContent='';
+  run(async()=>{
+    try{
+      item.answerPhoto=await resizeAnswerPhoto(file);
+      if(editor.open)renderEditor();
+    }catch(error){editorError.textContent=error.message;}
+  });
+});
 function openEditor(){
-  draft=structuredClone(state.quiz);
-  editorBase=JSON.stringify(state.quiz);
-  editorRoom=state.room;
-  editorBlock='family';
-  renderEditor();
-  editor.showModal();
+  run(async()=>{
+    const next=await call('state');
+    set(next);
+    if(next.phase!=='lobby'||!next.quiz)throw Error('Конструктор доступен до начала игры.');
+    draft=structuredClone(next.quiz);
+    editorBase=JSON.stringify(next.quiz);
+    editorRoom=next.room;
+    editorBlock='family';
+    renderEditor();
+    editor.showModal();
+  });
 }
 function renderEditor(){
   const questions=draft[editorBlock];
@@ -284,7 +338,9 @@ function renderEditor(){
       '<label>Правильный ответ<select data-field="correct"><option value="">'+(allowPoll?'Опрос без правильного ответа':'Выберите вариант')+'</option>'+
       q.options.map((x,j)=>'<option value="'+j+'"'+(q.correct===j?' selected':'')+'>'+esc(x||'Вариант '+(j+1))+'</option>').join('')+'</select></label>'+
       '<label>Пояснение после ответа<textarea data-field="note" maxlength="240" rows="2">'+esc(q.note)+'</textarea></label>'+
-      (allowPoll?'':'<label>Источник (по желанию)<input data-field="source" maxlength="400" value="'+esc(q.source)+'"></label>')+
+      (allowPoll?'<label>Фото к правильному ответу <small>Появится после голосования</small><input type="file" accept="image/*" data-answer-photo></label>'+
+        (q.answerPhoto?'<div class="photo-preview"><img src="'+esc(q.answerPhoto)+'" alt="Фото к правильному ответу"><button type="button" class="danger" data-remove-photo>Убрать фото</button></div>':''):
+        '<label>Источник (по желанию)<input data-field="source" maxlength="400" value="'+esc(q.source)+'"></label>')+
       '<button type="button" class="danger" data-remove-question>Удалить вопрос '+(i+1)+'</button></fieldset>')+
     '<div class="actions"><button type="button" data-add-question'+(questions.length>=20?' disabled':'')+'>Добавить вопрос</button></div>';
 }
@@ -307,9 +363,11 @@ editor.addEventListener('click',event=>{
   if(el.hasAttribute('data-import-quiz')){quizFile.click();return;}
   if(el.hasAttribute('data-export-quiz')){
     const link=document.createElement('a');
-    link.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({format:'family-quiz-v2',version:1,quiz:draft},null,2));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({format:'family-quiz-v2',version:1,quiz:draft},null,2)],{type:'application/json'}));
+    link.href=url;
     link.download='family-quiz-questions.json';
     link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
     return;
   }
   if(el.dataset.block){editorBlock=el.dataset.block;renderEditor();return;}
@@ -317,6 +375,7 @@ editor.addEventListener('click',event=>{
   const group=el.closest('[data-question]'), index=Number(group?.dataset.question), item=questions[index];
   if(el.hasAttribute('data-add-question'))questions.push({title:'',options:editorBlock==='family'?['Алёна','Олег']:['','',''],correct:null,note:''});
   else if(el.hasAttribute('data-remove-question'))questions.splice(index,1);
+  else if(el.hasAttribute('data-remove-photo'))delete item.answerPhoto;
   else if(el.hasAttribute('data-add-option'))item.options.push('');
   else if(el.dataset.removeOption!==undefined){
     const j=Number(el.dataset.removeOption);
@@ -429,6 +488,7 @@ function gamePage(s){
         (!result&&!countdown&&guest&&s.submitted?note('Ответ принят. Найдите счётчик на ТВ.'):'')+
         (!result&&!guest?list(s.options,x=>'<div class="answer">'+esc(x)+'</div>'):'')+
         (result?list(s.options,(x,i)=>'<div class="answer '+(s.correct===i?'correct':'')+'" style="--share:'+(s.received?Math.round(100*s.distribution[i]/s.received):0)+'%"><span>'+esc(x)+'</span><span>'+s.distribution[i]+'</span></div>')+
+          (s.answerPhoto?'<img class="answer-photo" src="'+esc(s.answerPhoto)+'" alt="Фото к правильному ответу">':'')+
           (s.note?'<p class="lead">'+esc(s.note)+'</p>':'')+(admin&&s.source?'<p><a href="'+esc(s.source)+'" target="_blank" rel="noopener">Источник</a></p>':''):'');
     }
     case 'quizResult':return title('Итоги квиза')+quizScore(s);
@@ -464,6 +524,7 @@ function gamePage(s){
         (s.winners.length?list(s.winners,e=>'<div class="card"><p class="punch">'+esc(e.text)+'</p><p>'+esc(e.name)+' · '+e.count+' б.</p></div>'):note('Ни одна реплика не набрала баллов.'))+humorTeamScore(s);
     }
     case 'humorResult':return title('Итоги «Смехлыста»')+humorScore(s);
+    case 'giftIdeas':return '<section class="gift-slide">'+title('Маленькая идея от меня','Если захотите порадовать меня к рождению, вытяните записку из коробки. В каждой — одна идея для подарка.')+'<p>Спасибо, что ждёте меня!</p></section>';
     case 'finalBoard':return title('Пора узнать, кого мы ждём')+(guest?quizScore(s):'<h2>Прогноз семьи</h2>'+teams(s)+'<h2>Квиз</h2>'+quizScore(s)+'<h2>'+actTitle+'</h2>'+ratingScore(s)+'<h2>'+humorTitle+'</h2>'+humorScore(s));
     case 'revealCountdown':return '<div class="reveal"><h1>Готовы?</h1><div class="countdown" data-timer></div></div>';
     case 'awaitReveal':return '<div class="reveal">'+title('Пора открывать!','Приготовьте коробку или конверт.')+'</div>';
@@ -477,7 +538,7 @@ function gamePage(s){
 }
 function adminControls(s){
   if(!admin||!s.room)return '';
-  const next={lobby:'Начать голосование',stickers:'Запустить квиз',questionResult:s.hasNextQuestion?'Следующий вопрос':'Показать итоги квиза',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',jokeRules:'Начать раунд',humorResult:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
+  const next={lobby:'Начать голосование',stickers:'Запустить квиз',questionResult:s.hasNextQuestion?'Следующий вопрос':'Показать итоги квиза',quizResult:'Правила «'+actTitle+'»',actRules:'Перейти к выбору добровольцев',volunteers:'Пропустить игру',actReady:'Пропустить игру',act:'Пропустить игру',rating:'Завершить оценки',actResult:'Начать «'+humorTitle+'»',jokeRules:'Начать раунд',humorResult:'Показать слайд о подарках',giftIdeas:'Перейти к финалу',finalBoard:'Запустить отсчёт'}[s.phase];
   return '<div class="actions">'+(next&&!s.paused&&!(s.phase==='lobby'&&!s.joined)?button(next,'next',undefined,true):'')+
     (s.paused?button('Продолжить','resume'):s.deadline&&!['questionCountdown','revealCountdown','jokeArchive'].includes(s.phase)?button('Пауза','pause'):'')+
     (s.phase==='awaitReveal'?labels.map((x,i)=>button('Показать: '+x,'reveal',i,true)).join(''):'')+
@@ -519,11 +580,15 @@ function renderClock(){
     el.textContent=state.phase==='revealCountdown'?seconds:seconds+' с';
   }
 }
-function set(next){state=next;offset=next.now-Date.now();render();}
+function set(next){
+  if(next.phase==='questionResult'&&state?.phase===next.phase&&state.step===next.step&&state.answerPhoto&&!next.answerPhoto)
+    next.answerPhoto=state.answerPhoto;
+  state=next;offset=next.now-Date.now();render();
+}
 async function poll(){
   if(busy||polling||mode==='home'||(admin&&!signedIn())||(!admin&&state?.phase==='closed'))return;
   polling=true;const version=epoch;
-  try{const next=await call('state');if(version===epoch&&!busy){set(next);if(error.dataset.connection==='yes')error.textContent='';}}
+  try{const next=await call('state',{brief:true,knownPhoto:state?.answerPhoto?state.step:null});if(version===epoch&&!busy){set(next);if(error.dataset.connection==='yes')error.textContent='';}}
   catch(e){if(version===epoch&&!busy){if(!signedIn()&&admin)render();if(!state){error.dataset.connection='yes';error.textContent=e.message;}}}
   finally{polling=false;}
 }
