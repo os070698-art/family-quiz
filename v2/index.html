@@ -50,6 +50,7 @@
 <div class="frame"><header><a href="./">✿ Кого мы ждём?</a><span id="role"></span></header>
 <main id="game"></main><p id="error" role="alert"></p></div>
 <dialog id="close-room"><form method="dialog"><h2>Закрыть комнату?</h2><p>Гости больше не смогут войти по этому QR-коду.</p><div class="actions"><button value="cancel" autofocus>Отмена</button><button value="close">Закрыть комнату</button></div></form></dialog>
+<dialog id="next-block" aria-labelledby="next-block-title"><form method="dialog"><h2 id="next-block-title">Перейти к следующему блоку?</h2><p>Оставшиеся задания текущего блока будут пропущены.</p><div class="actions"><button value="cancel" autofocus>Отмена</button><button class="primary" value="advance">Перейти</button></div></form></dialog>
 <dialog id="remove-guest" aria-labelledby="remove-guest-title"><form method="dialog"><h2 id="remove-guest-title">Убрать гостя?</h2><p data-guest-name></p><div class="actions"><button value="cancel" autofocus>Отмена</button><button class="danger" value="remove">Убрать</button></div></form></dialog>
 <dialog id="quiz-editor" aria-labelledby="quiz-editor-title"><form>
 <div class="quiz-editor-heading"><h2 id="quiz-editor-title">Конструктор вопросов</h2><p class="notes">Сохранённые вопросы будут доступны в новых комнатах в этом браузере.</p></div>
@@ -213,6 +214,7 @@ function reedSolomon(block) {
 
 const game=document.querySelector('#game'), error=document.querySelector('#error'), badge=document.querySelector('#role');
 const dialog=document.querySelector('#close-room');
+const blockDialog=document.querySelector('#next-block');
 const removeDialog=document.querySelector('#remove-guest');
 let guestToRemove;
 const labels=['Мальчик','Девочка'], colors=['blue','pink'];
@@ -554,6 +556,7 @@ function adminControls(s){
     (s.paused?button('Продолжить','resume'):s.deadline&&!['questionCountdown','revealCountdown','jokeArchive'].includes(s.phase)?button('Пауза','pause'):'')+
     (s.phase==='awaitReveal'?labels.map((x,i)=>button('Показать: '+x,'reveal',i,true)).join(''):'')+
     (s.phase==='lobby'||s.phase==='revealed'?button(s.giftPhotoReady?'Заменить фото слайда':'Добавить фото слайда','giftPhotoPicker'):'')+
+    (s.canAdvanceBlock?button('Следующий блок','blockDialog'):'')+
     button('Закрыть комнату','closeDialog')+button('Выйти','logout')+'</div>';
 }
 function render(){
@@ -642,6 +645,7 @@ game.addEventListener('click',event=>{
     return;
   }
   if(a==='logout'){logout();state=null;render();return;}
+  if(a==='blockDialog'){blockDialog.returnValue='cancel';blockDialog.showModal();return;}
   if(a==='closeDialog'){dialog.returnValue='cancel';dialog.showModal();return;}
   if(a==='removeDialog'){
     const selected=state?.guests?.find(g=>g.id===b.dataset.guestId);
@@ -659,6 +663,7 @@ removeDialog.addEventListener('close',()=>{
   guestToRemove=undefined;
   if(removeDialog.returnValue==='remove'&&guestId&&state?.phase==='lobby')send('removeGuest',{guestId});
 });
+blockDialog.addEventListener('close',()=>{if(blockDialog.returnValue==='advance')send('nextBlock');});
 dialog.addEventListener('close',()=>{if(dialog.returnValue==='close')send('close');});
 window.addEventListener('hashchange',()=>location.reload());
 window.addEventListener('keydown',event=>{if(event.key.toLowerCase()==='f'&&!/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.();}});
