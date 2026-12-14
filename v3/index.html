@@ -48,6 +48,35 @@
 
 /* TV answer reveal and cumulative quiz ranking */
 .correct-panel{background:#e3f1da;border:2px solid #b4d4a6;border-radius:20px;padding:12px 20px;margin:14px 0;text-align:center}.correct-panel-label{font-size:clamp(13px,2vmin,22px);font-weight:800;color:#3b6641;text-transform:uppercase;letter-spacing:.08em}.correct-panel-answer{font-size:clamp(22px,4.7vmin,52px);font-weight:900;color:#254b2a;overflow-wrap:anywhere}.correct-guests-title{font-size:clamp(18px,3vmin,32px);margin:14px 0 7px}.correct-guests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:8px;margin:0 0 16px}.crown-card{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 12px;border-radius:14px;border:1px solid #d0bca9;box-shadow:0 2px 4px #805a3514;min-width:0;font-size:clamp(15px,2.5vmin,27px);overflow-wrap:anywhere;background:#fff9e7}.crown-card.blue{background:#e1f1fb}.crown-card.pink{background:#f9e4ed}.crown-card span{flex-shrink:0;font-size:1.3em}.quiz-ranking{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ranking-card{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:clamp(14px,2.5vmin,28px);padding:8px 12px}.rank-place{font-weight:850}.rank-winner{border:2px solid #e9c368}.ranking-card b{white-space:nowrap}@media(max-width:575px){.quiz-ranking{grid-template-columns:1fr}}
+
+
+/* Full-screen TV result: only the correct answer, compact winner chips and optional photo. */
+.tv-question-result{height:100dvh;min-height:0;overflow:hidden}
+.tv-question-result .frame{max-width:none;width:100%;height:100dvh;padding:clamp(9px,2vh,24px) clamp(14px,3vw,56px);display:flex;flex-direction:column;min-height:0}
+.tv-question-result header{flex:0 0 auto;margin:0 4px 8px;font-size:clamp(12px,1.9vmin,20px)}
+.tv-question-result #game{flex:1;min-height:0}
+.tv-question-result .panel{height:100%;min-height:0;padding:clamp(14px,2.9vmin,34px);overflow:hidden}
+.tv-result{--tv-fit:1;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(7px,1.6vmin,18px);height:100%;min-height:0}
+.tv-result-heading h1{font-size:calc(clamp(22px,4.7vmin,58px)*var(--tv-fit));line-height:1.1;margin:0 0 .23em;overflow-wrap:anywhere}
+.tv-result-heading .eyebrow{font-size:calc(clamp(11px,1.8vmin,20px)*var(--tv-fit));margin:0 0 .4em}
+.tv-result-count{font-size:calc(clamp(12px,1.9vmin,22px)*var(--tv-fit));line-height:1.2;margin:0;color:#56556e}
+.tv-result-main{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;min-width:0;gap:clamp(12px,2.8vw,42px)}
+.tv-result-main.with-photo{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
+.tv-result-copy{min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.tv-result-copy-inner{width:100%;min-width:0;text-align:center}
+.tv-result .correct-panel{margin:0 auto calc(clamp(9px,2vmin,22px)*var(--tv-fit));padding:calc(clamp(8px,1.7vmin,19px)*var(--tv-fit));width:100%;max-width:42rem;border-radius:clamp(12px,2vmin,22px)}
+.tv-result .correct-panel-label{font-size:calc(clamp(11px,1.9vmin,22px)*var(--tv-fit));line-height:1.12}
+.tv-result .correct-panel-answer{font-size:calc(clamp(25px,5.4vmin,66px)*var(--tv-fit));line-height:1.12;margin:.13em 0 0}
+.tv-result .correct-guests-title{font-size:calc(clamp(16px,2.5vmin,30px)*var(--tv-fit));margin:0 0 .45em}
+.tv-result .correct-guests{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(clamp(5px,1vmin,11px)*var(--tv-fit));margin:0 auto}
+.tv-result .crown-card{display:inline-flex;flex:0 1 auto;width:max-content;max-width:100%;padding:calc(clamp(4px,.9vmin,10px)*var(--tv-fit)) calc(clamp(8px,1.5vmin,17px)*var(--tv-fit));gap:.45em;font-size:calc(clamp(14px,2.6vmin,30px)*var(--tv-fit));line-height:1.15;border-radius:clamp(8px,1.4vmin,15px)}
+.tv-result .crown-card strong{min-width:0;overflow-wrap:anywhere}
+.tv-result .crown-card span{font-size:1.15em}
+.tv-result-note{font-size:calc(clamp(15px,2.55vmin,31px)*var(--tv-fit));font-weight:650;line-height:1.28;margin:calc(clamp(9px,2vmin,22px)*var(--tv-fit)) auto 0;max-width:45ch;overflow-wrap:anywhere}
+.tv-result .notes{font-size:calc(clamp(13px,2.05vmin,23px)*var(--tv-fit));margin:0}
+.tv-result-photo{min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tv-result-photo img{display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;border-radius:16px}
+@media(max-aspect-ratio:1/1){.tv-result-main.with-photo{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,.9fr);gap:8px}}
 </style></head>
 <body><div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="frame"><header><a href="./">✿ Кого мы ждём?</a><span id="role"></span></header>
@@ -472,6 +501,31 @@ function correctPlayers(s){
     '<h2 class="correct-guests-title">Угадали: '+people.length+'</h2>'+
     (people.length?'<div class="correct-guests">'+people.map(p=>'<div class="crown-card '+(colors[p.team]??'')+'"><span aria-hidden="true">👑</span><strong>'+esc(p.name)+'</strong></div>').join('')+'</div>':note('В этот раз никто не угадал.'));
 }
+function tvQuestionResult(s,questionLabel){
+  const photo=s.answerPhoto?'<div class="tv-result-photo"><img src="'+esc(s.answerPhoto)+'" alt="Фото к правильному ответу"></div>':'';
+  return '<article class="tv-result"><div class="tv-result-heading">'+title(s.title,'',questionLabel)+
+    '<p class="tv-result-count">'+esc('Ответили '+s.received+' из '+s.eligible)+'</p></div>'+
+    '<div class="tv-result-main'+(photo?' with-photo':'')+'"><div class="tv-result-copy"><div class="tv-result-copy-inner">'+
+    correctPlayers(s)+(s.note?'<p class="tv-result-note">'+esc(s.note)+'</p>':'')+
+    '</div></div>'+photo+'</div></article>';
+}
+function fitTVResult(){
+  if(!tv||state?.phase!=='questionResult')return;
+  const result=game.querySelector('.tv-result'),copy=result?.querySelector('.tv-result-copy'),inner=result?.querySelector('.tv-result-copy-inner');
+  if(!result||!copy||!inner)return;
+  // Fit long questions, notes and all ten names without clipping or cropping photos.
+  result.style.setProperty('--tv-fit','1');
+  if(inner.offsetHeight<=copy.clientHeight&&result.scrollHeight<=result.clientHeight+1)return;
+  let lo=.45,hi=1;
+  for(let i=0;i<12;i++){
+    const scale=(lo+hi)/2;
+    result.style.setProperty('--tv-fit',scale.toFixed(4));
+    if(inner.offsetHeight<=copy.clientHeight&&result.scrollHeight<=result.clientHeight+1)lo=scale;
+    else hi=scale;
+  }
+  result.style.setProperty('--tv-fit',lo.toFixed(4));
+}
+window.addEventListener('resize',fitTVResult);
 function ratingCard(r){
   const score=r.votes?(r.count/r.votes).toFixed(1).replace('.',',')+' ★':'—';
   return '<div class="card '+colors[r.team]+'"><h2>'+esc(r.name)+'</h2><p class="score">'+score+'</p><p>Оценок: '+r.votes+'</p></div>';
@@ -518,8 +572,8 @@ function gamePage(s){
         return title('Голосование',prompt,questionLabel)+timed(s,'Ответили')+
           (voters.length?list(voters,name=>'<div class="card guest-card"><strong>'+esc(name)+'</strong></div>','two'):note('Ждём ответов.'));
       }
+      if(tv&&result)return tvQuestionResult(s,questionLabel);
       return title(s.title,prompt,questionLabel)+timed(s,'Ответили')+
-        (tv&&result?correctPlayers(s):'')+
         (!result&&!countdown&&guest&&!s.submitted?list(s.options,(x,i)=>button(x,'answer',i)):'')+
         (!result&&!countdown&&guest&&s.submitted?note('Ответ принят. Найдите счётчик на ТВ.'):'')+
         (!result&&!guest?list(s.options,x=>'<div class="answer">'+esc(x)+'</div>'):'')+
@@ -588,6 +642,7 @@ function adminControls(s){
 }
 function render(){
   document.body.classList.toggle('tv-revealed',tv&&state?.phase==='revealed');
+  document.body.classList.toggle('tv-question-result',tv&&state?.phase==='questionResult');
   let content;
   if(mode==='home')content=title('Кого мы ждём?', 'Семейный праздник')+anchor('Вход администратора',link('a'));
   else if(admin&&!signedIn())content=title('Вход администратора')+form('login',
@@ -611,6 +666,7 @@ function render(){
       if(previousForm.contains(active))active.focus({preventScroll:true});
     }
     shownStep=state?.step;html=next;
+    if(tv&&state?.phase==='questionResult')requestAnimationFrame(fitTVResult);
   }
   renderClock();
 }
